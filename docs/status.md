@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-09. Phase: **generic base** (milestones H0–H7). After the base, the baseball domain starts.
+Updated: 2026-12-14. Phase: **generic base done** (milestones H0–H7). Next: the baseball domain.
 
 The orchestrator (`/iterate`) updates this file when an iteration closes.
 
@@ -59,10 +59,19 @@ The orchestrator (`/iterate`) updates this file when an iteration closes.
   another identity; session provider and controller, sign in, protected routes, my account, password
   change and reset by link. Decisions in
   [ADR 0010](decisions/0010-authentication-and-organizations.md).
+- **H7 — Demo deploy** (2026-12-14): API (PR #16): the client IP from the edge proxy is trusted only
+  with a shared secret (`EDGE_PROXY_SECRET`, startup warning in production when missing, header
+  redacted in logs); `autoIndex` off in production and the `sync-indexes` command (diff, `--apply`,
+  double production key); `render.yaml` Blueprint (free, virginia, deploy after checks pass). Web
+  (PR #17): a Pages Function proxies `/api/*` to the API so the refresh cookie stays first-party;
+  security headers (CSP, HSTS, `X-Frame-Options`, `noindex`) and immutable asset caching in
+  `public/_headers`. Live on Cloudflare Pages, Render free and MongoDB Atlas M0; sign in, forced
+  password change, reload and sign out checked on the public URL. Steps and the problems met:
+  [deploy guide](guides/deploy.md). Decisions in [ADR 0011](decisions/0011-demo-deployment.md).
 
 ## In progress
 
-- Nothing. Next: H7.
+- Nothing. Next: the first baseball module.
 
 ## Pending (deferred on purpose)
 
@@ -72,10 +81,17 @@ The orchestrator (`/iterate`) updates this file when an iteration closes.
 - The web has texts for the password constraints (`minLength`, `maxLength`, `differsFromEmail`,
   `differsFromCurrent`, H6 task 14). The membership `role` check (`isOrganizationRole` on `role`) still
   needs its text, with the first web form that creates memberships.
-- For H7: MongoDB indexes on Atlas (`autoIndex` or an explicit `syncIndexes` step), and `req.ip`
-  behind the Cloudflare and Render proxies (trust proxy setting and the throttler tracker in
-  `resolveThrottleTracker`); the per-IP auth rate limit is in memory, for one instance (the account
-  lockout is stored in MongoDB).
+- The per-IP auth rate limit is in memory, for one instance (the account lockout is stored in
+  MongoDB). A second API instance needs a shared store.
+- Deploy checks not done yet ([deploy guide](guides/deploy.md), section 5): refresh cookie
+  attributes in DevTools, `/assets/*` caching and `/api/*` headers, a large JSON response through the
+  proxy (`content-encoding`), the per-client rate limit from two networks, the cold start retry, and
+  what `req.ip` is on a direct call to Render.
+- `sync-indexes` and `seed` accept a `MONGODB_URI` without a database name and then work on `test`;
+  in production they could refuse it. Seen on the first deploy (the commands failed with
+  `not authorized`, nothing was written).
+- Rotating `JWT_ACCESS_SECRET` does not sign anyone out (refresh tokens are not signed with it), and
+  there is no command to end every session at once.
 - `GET /api/me` returns memberships with the organization id only; the web will need the organization
   names to show them.
 - Audit log read endpoint and screen (D14): entries are written and indexed by organization, but
@@ -118,9 +134,9 @@ The orchestrator (`/iterate`) updates this file when an iteration closes.
 
 ## Next
 
-| Milestone | Content                                                                         |
-| --------- | ------------------------------------------------------------------------------- |
-| H7        | Demo deployed on Render, Cloudflare Pages and Atlas (build the contracts first) |
+| Milestone | Content                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------ |
+| Domain    | First baseball module ([docs/domain](domain/)); field encryption before any CURP is stored |
 
 ## Open questions with the league
 

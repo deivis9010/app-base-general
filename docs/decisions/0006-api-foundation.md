@@ -34,6 +34,9 @@ several of them close security gaps (OWASP A02, A05, A09, A10) that are easy to 
 - `CORS_ORIGINS` holds exact origins and is required in production.
 - **`TRUST_PROXY=true` means exactly one hop** (`trust proxy` = `1`). `true` in Express would trust the
   first `X-Forwarded-For` entry, which the client can forge to dodge the rate limit (it tracks `req.ip`).
+  _Updated in H7:_ on Render the one hop is its load balancer; the client IP behind the Cloudflare
+  Pages proxy comes from a header that only counts with the shared edge secret
+  ([ADR 0010](0010-authentication-and-organizations.md), [deploy guide](../guides/deploy.md)).
 
 ### Errors
 

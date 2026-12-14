@@ -82,9 +82,11 @@ The behavior in detail (endpoints, cookie attributes, audit actions, web session
   failure is the same `401 INVALID_CREDENTIALS`, so neither the answer nor its timing reveals an
   account. A wrong current password in a password change counts towards the same lockout.
 - **Per-IP throttle on the auth routes** (`@AuthThrottle()`, `AUTH_RATE_LIMIT_*`), in memory, which is
-  enough for one instance. The tracker is `resolveThrottleTracker` on `req.ip`; behind the Cloudflare
-  and Render proxies of H7 the trust proxy setting must give the real client IP, or every client
-  shares one bucket (see [status](../status.md)).
+  enough for one instance. The tracker is `createThrottleTracker`. _Updated in H7:_ behind the
+  Cloudflare Pages Function it uses the client IP the Function sends in `x-edge-client-ip`, only when
+  `x-edge-proxy-secret` matches `EDGE_PROXY_SECRET`; otherwise `req.ip` (one trusted hop, Render's
+  load balancer). Without the secret every web client would share one bucket
+  ([deploy guide](../guides/deploy.md)).
 
 ### Access control
 

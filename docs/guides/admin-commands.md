@@ -46,20 +46,22 @@ npm run build -w @baseball-tournaments/api
 npm run seed -w @baseball-tournaments/api
 ```
 
-In production (a one-off job or shell of the platform, with the API's variables), never type the
-password on the command line: it would stay in the shell history and be visible in the process
-list. Either set `SEED_ADMIN_PASSWORD` as a secret environment variable of the platform (for example
-a Render secret), or read it without echo in the shell:
+In production, run it from your machine against the production database, as in
+[step 4.5 of the deploy guide](deploy.md#45-indexes-and-first-super-admin-from-your-machine): the
+API's variables in shell variables only, the password read without echo, never typed on the command
+line (it would stay in the shell history and be visible in the process list). Do not set
+`SEED_ADMIN_PASSWORD` or `CLI_ALLOW_PRODUCTION` on the platform: a production key left there weakens
+the double-key guard, and Render's free plan has no shell or one-off jobs anyway.
 
 ```bash
 read -rs SEED_ADMIN_PASSWORD && export SEED_ADMIN_PASSWORD   # type it; nothing is shown
 export SEED_ADMIN_EMAIL=admin@example.com CLI_ALLOW_PRODUCTION=true
+# plus MONGODB_URI, NODE_ENV=production, CORS_ORIGINS and a throwaway JWT_ACCESS_SECRET
 npm run seed -w @baseball-tournaments/api -- --allow-production
-unset SEED_ADMIN_PASSWORD CLI_ALLOW_PRODUCTION
+unset SEED_ADMIN_PASSWORD SEED_ADMIN_EMAIL CLI_ALLOW_PRODUCTION
 ```
 
-Then sign in and change the password, and remove `SEED_ADMIN_PASSWORD` and `CLI_ALLOW_PRODUCTION`
-from the platform's settings if you set them there.
+Then sign in and change the password.
 
 ## `password-link`: reset link from the command line
 
@@ -108,10 +110,11 @@ Order in a deploy that adds or changes an index: deploy, run the diff, run `--ap
 again (it should say `All indexes in sync`). A new unique index is in force only after `--apply`.
 
 Set the variables only in the shell, never in a file of the repo. Use the Atlas connection string
-of a user with rights to create and drop indexes; `<...>` are placeholders:
+of a user with rights to create and drop indexes, **with the database name as path** (without it the
+driver uses the database `test` and every model fails with `not authorized`); `<...>` are placeholders:
 
 ```bash
-npm ci && npm run build -w @baseball-tournaments/api
+npm ci --ignore-scripts && npm run build:contracts && npm run build -w @baseball-tournaments/api
 read -rs MONGODB_URI && export MONGODB_URI   # paste the Atlas URI; nothing is shown
 export NODE_ENV=production CLI_ALLOW_PRODUCTION=true
 export JWT_ACCESS_SECRET=<any 32+ characters> CORS_ORIGINS=<https://app.example.com>
@@ -121,7 +124,7 @@ unset MONGODB_URI NODE_ENV CLI_ALLOW_PRODUCTION JWT_ACCESS_SECRET CORS_ORIGINS
 ```
 
 ```powershell
-npm ci; npm run build -w @baseball-tournaments/api
+npm ci --ignore-scripts; npm run build:contracts; npm run build -w @baseball-tournaments/api
 $env:MONGODB_URI = Read-Host -MaskInput 'Atlas URI'   # PowerShell 7.1+; nothing is shown
 $env:NODE_ENV = 'production'; $env:CLI_ALLOW_PRODUCTION = 'true'
 $env:JWT_ACCESS_SECRET = '<any 32+ characters>'; $env:CORS_ORIGINS = '<https://app.example.com>'

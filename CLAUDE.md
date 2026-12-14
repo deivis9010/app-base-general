@@ -43,3 +43,4 @@ npm run format              # Prettier
 | Why something was decided                                  | [docs/decisions/](docs/decisions/)                       |
 | Coding, naming, API, errors, tests, security, a11y, review | [docs/standards/](docs/standards/)                       |
 | How to work with the agents and skills                     | [docs/guides/ai-workflow.md](docs/guides/ai-workflow.md) |
+| How to deploy, rotate secrets and roll back                | [docs/guides/deploy.md](docs/guides/deploy.md)           |
