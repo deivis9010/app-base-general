@@ -419,4 +419,7 @@ and how to adapt it: [CI guide](guides/ci-and-branch-protection.md); why:
 
 ## Deployment (demo)
 
-Web on Cloudflare Pages, API on Render, database on MongoDB Atlas free tiers (H7).
+Web on Cloudflare Pages, API on Render, database on MongoDB Atlas free tiers (H7). A Pages Function
+proxies `/api/*` to the API, so the web keeps a relative `/api` and the refresh cookie stays
+first-party. Variables, first deploy, verification, rotation and rollback:
+[deploy guide](guides/deploy.md). Why: [ADR 0011](decisions/0011-demo-deployment.md).

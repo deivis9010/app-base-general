@@ -69,6 +69,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Web account pages: my account, change password (forced when required) and reset password with a
   one-use link.
 - ADR 0010: authentication and organizations.
+- Demo deploy: a Cloudflare Pages Function proxies `/api/*` to the API on Render, so the web keeps a
+  relative `/api` and the refresh cookie stays first-party; the API trusts the client IP it forwards
+  only with the shared `EDGE_PROXY_SECRET`.
+- Security headers (CSP, HSTS, `X-Frame-Options`, `X-Robots-Tag: noindex`) and immutable asset caching
+  for the web on Cloudflare Pages (`apps/web/public/_headers`).
+- `sync-indexes` command for the API (diff by default, `--apply` to sync, double production key).
+- Render Blueprint `render.yaml` for the API (free plan, deploy after CI checks pass).
+- Deploy guide (`docs/guides/deploy.md`): variables, first deploy, verification, rotation, rollback
+  and troubleshooting, checked on the first deploy.
+- ADR 0011: demo deployment.
 
 ### Changed
 
@@ -84,6 +94,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The reference `example` module moves to `/api/organizations/:organizationId/examples` and is scoped
   by organization; `ExampleResponse` gains `organizationId`.
 - Pagination caps `page` at `MAX_PAGE` (1000).
+- Mongoose `autoIndex` is off in production; indexes are built with `sync-indexes`.
 
 ### Security
 
