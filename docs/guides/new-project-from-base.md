@@ -13,9 +13,13 @@ with the base, so step 5 (pulling base fixes with `git merge`) cannot work.
 
 ## 2. Clone the base and push it to the new repository
 
+Start from a release tag (the latest is in the [CHANGELOG](../../CHANGELOG.md)), so you know which
+version of the base the project began from:
+
 ```bash
-git clone https://github.com/deivis9010/app-base-general <name>
+git clone --branch vX.Y.Z https://github.com/deivis9010/app-base-general <name>
 cd <name>
+git switch -c main          # the tag is a detached commit; make it the project's main
 git remote rename origin base
 git remote add origin <new-url>
 git push -u origin main
@@ -66,19 +70,20 @@ For the first deploy, follow the [deploy guide](deploy.md).
 
 ## 5. Optional: bring in later fixes of the base
 
-When the base gets a fix you want:
+When the base publishes a release you want (read its [CHANGELOG](../../CHANGELOG.md) first; a major
+version says what to adapt):
 
 ```bash
-git fetch base
-git switch -c chore/merge-base
-git merge base/main
+git fetch base --tags
+git switch -c chore/merge-base-vX.Y.Z
+git merge vX.Y.Z
 # resolve conflicts, keeping the project's names and domain
 npm ci && npm run check && npm test
 git push -u origin chore/merge-base
 ```
 
 Open a pull request and merge it with a **merge commit**, not squash: the merge commit records which
-base commits are already in the project, so the next `git merge base/main` only brings the new ones.
+base commits are already in the project, so the next merge only brings the new ones.
 The `main` ruleset allows merge commits (`allowed_merge_methods`); keep it that way.
 
 This works only because the project was cloned from the base (step 2). A repository created with

@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
+### Added
+
+- README sections: where the base comes from, versions and tags, a documentation map and how to work
+  with the AI agents.
+- The new-project guide starts from a release tag and merges base updates by tag.
+
 ## [1.0.0] - 2026-12-14
 
 Base extracted from the first project at `base-v1.0.0`, with its domain removed.
