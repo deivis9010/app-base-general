@@ -7,11 +7,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This repository is public.** Do not include real personal data: names, phones, CURP,
-        photos of score sheets or screenshots with real people in them. Use fake data instead.
+        **This repository is public.** Do not include real personal data: names, phones, national IDs,
+        photos of documents or screenshots with real people in them. Use fake data instead.
 
         **Do not report security vulnerabilities here.** Follow the
-        [security policy](https://github.com/deivis9010/baseball-tournaments/blob/main/SECURITY.md)
+        [security policy](https://github.com/deivis9010/app-base-general/blob/main/SECURITY.md)
         to report them privately.
   - type: textarea
     id: problem

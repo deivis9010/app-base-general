@@ -43,7 +43,7 @@ describe('ChangePasswordPage', () => {
     expect(next).toHaveAttribute('autocomplete', 'new-password');
     expect(confirmation).toHaveAttribute('autocomplete', 'new-password');
     expect(next).toHaveAccessibleDescription(/Usa entre 12 y 128 caracteres/);
-    expect(document.title).toBe('Cambiar contraseña — Pokbol');
+    expect(document.title).toBe('Cambiar contraseña — My App');
   });
 
   it('reports a confirmation that does not match next to it without calling the API', async () => {

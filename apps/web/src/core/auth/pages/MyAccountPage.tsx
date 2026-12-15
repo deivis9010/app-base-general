@@ -1,6 +1,6 @@
 import './auth-page.css';
 
-import type { Membership } from '@baseball-tournaments/contracts/core';
+import type { Membership } from '@app/contracts/core';
 import { useEffect, useId, useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';

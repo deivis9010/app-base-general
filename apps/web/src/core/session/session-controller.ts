@@ -4,7 +4,7 @@ import type {
   LoginRequest,
   MeResponse,
   PasswordResetRequest,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 
 import type { AuthApi } from '../auth/auth-api';
 import { ApiError } from '../http/api-error';

@@ -3,7 +3,7 @@ import { preflight } from './command-preflight';
 import { validateSeedEnv } from './seed-env.schema';
 import type { SeedResult, SeedService } from './seed.service';
 
-export const SEED_USAGE = 'Usage: npm run seed -w @baseball-tournaments/api [-- --allow-production]';
+export const SEED_USAGE = 'Usage: npm run seed -w @app/api [-- --allow-production]';
 
 /** What `runSeed` needs; the entry point passes the real process, the tests their own. */
 export interface SeedCommandOptions {

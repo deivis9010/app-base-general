@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorCode } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type ErrorCode } from '@app/contracts/core';
 
 /** Client-only codes (ADR 0007): the web creates them itself and the API never sends them. */
 export const CLIENT_ERROR_CODES = {

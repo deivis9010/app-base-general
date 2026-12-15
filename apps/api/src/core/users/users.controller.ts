@@ -3,7 +3,7 @@ import {
   PLATFORM_ROLES,
   type PasswordSetupLinkResponse,
   type UserResponse,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 import { Body, Controller, Header, Param, Patch, Post, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,

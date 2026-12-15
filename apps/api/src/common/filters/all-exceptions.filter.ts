@@ -1,5 +1,5 @@
 import type { IncomingHttpHeaders } from 'node:http';
-import { ERROR_CODES, type ErrorCode, type ErrorResponse } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type ErrorCode, type ErrorResponse } from '@app/contracts/core';
 import { type ArgumentsHost, Catch, type ExceptionFilter, HttpException, HttpStatus, Inject } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import { PinoLogger } from 'nestjs-pino';

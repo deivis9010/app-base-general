@@ -47,9 +47,9 @@ describe('expiresAtFor', () => {
   );
 
   it('keeps a domain action forever', () => {
-    const { GAME_APPROVED } = defineAuditActions({ GAME_APPROVED: 'game.approved' });
+    const { INVOICE_APPROVED } = defineAuditActions({ INVOICE_APPROVED: 'invoice.approved' });
 
-    expect(expiresAtFor(GAME_APPROVED, FAKE_CLOCK_START)).toBeUndefined();
+    expect(expiresAtFor(INVOICE_APPROVED, FAKE_CLOCK_START)).toBeUndefined();
   });
 });
 
@@ -95,7 +95,7 @@ describe('assertValidAuditEntry', () => {
     ['changedFields', { changedFields: ['x'.repeat(65)] }],
     ['changedFields', { changedFields: Array.from({ length: 51 }, (_, index) => `field${String(index)}`) }],
     ['reason', { reason: '' }],
-    ['reason', { reason: 'requested by the board' }],
+    ['reason', { reason: 'requested by the owner' }],
     ['reason', { reason: 'fake@example.test' }],
     ['reason', { reason: 'AdminRequest' }],
     ['reason', { reason: 'x'.repeat(65) }],
@@ -151,10 +151,10 @@ describe('assertValidAuditEntry', () => {
   );
 
   it('accepts a domain action outside the core namespaces', () => {
-    const { GAME_APPROVED } = defineAuditActions({ GAME_APPROVED: 'game.approved' });
+    const { INVOICE_APPROVED } = defineAuditActions({ INVOICE_APPROVED: 'invoice.approved' });
 
     expect(() => {
-      assertValidAuditEntry(buildAuditLogEntry({ action: GAME_APPROVED }));
+      assertValidAuditEntry(buildAuditLogEntry({ action: INVOICE_APPROVED }));
     }).not.toThrow();
   });
 });

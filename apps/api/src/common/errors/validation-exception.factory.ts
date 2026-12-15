@@ -5,7 +5,7 @@ import {
   INVALID_FIELD_PLACEHOLDER,
   MAX_FIELD_ERRORS,
   type ValidationErrorDetails,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 import type { ValidationError } from 'class-validator';
 import { AppError } from './app-error';
 

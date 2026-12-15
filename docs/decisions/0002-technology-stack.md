@@ -28,7 +28,7 @@ Exact versions of Nest, React and Vite are checked when each app is created.
 ## Alternatives considered
 
 - **Express instead of Nest:** already known, but every project ends up with its own structure.
-- **PostgreSQL:** fits rosters well, but MongoDB is already known and money is out of scope.
+- **PostgreSQL:** fits relational data well, but MongoDB is already known and money is out of scope.
 - **Vercel for the web:** the Hobby plan is limited to non-commercial use.
 - **Jest in the web:** Vitest reuses the Vite configuration and is faster there.
 - **Session only with a long JWT:** cannot be revoked; a refresh token can.

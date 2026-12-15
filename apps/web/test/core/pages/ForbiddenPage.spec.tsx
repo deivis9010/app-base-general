@@ -32,6 +32,6 @@ describe('ForbiddenPage', () => {
     const link = screen.getByRole('link', { name: 'Go to the home page' });
 
     expect(link).toHaveAttribute('href', '/other');
-    expect(document.title).toBe('Access denied — Pokbol');
+    expect(document.title).toBe('Access denied — My App');
   });
 });

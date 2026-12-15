@@ -1,4 +1,4 @@
-import { ERROR_CODES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES } from '@app/contracts/core';
 import { describe, expect, it } from '@jest/globals';
 import { AppError } from '../../../../src/common/errors/app-error';
 

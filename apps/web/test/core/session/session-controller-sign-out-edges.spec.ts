@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '../../../src/core/http/api-error';
@@ -10,7 +10,7 @@ import { createSessionController, type SessionState } from '../../../src/core/se
 import { buildMe, fakeAccessToken } from '../../builders/me-response';
 import { createChannelHub, createFakeSession } from '../../helpers/fake-session';
 
-const CREDENTIALS = { email: 'scorer@example.test', password: 'not-a-real-password' };
+const CREDENTIALS = { email: 'member@example.test', password: 'not-a-real-password' };
 const OTHER_USER_ID = '665f1c2a9b1e8a00cccccccc';
 
 /** Lets pending promise callbacks run. */
@@ -196,7 +196,7 @@ describe('session controller sign out edges', () => {
     it('switches to the account that signed in on another tab instead of ending the session', async () => {
       const hub = createChannelHub();
       const previous = buildMe();
-      const next = buildMe({ id: OTHER_USER_ID, email: 'board@example.test' });
+      const next = buildMe({ id: OTHER_USER_ID, email: 'admin@example.test' });
       let cookieAccount: MeResponse = previous;
       const first = createFakeSession({ signInAs: next, openChannel: hub.open });
       const secondStore = createAccessTokenStore();

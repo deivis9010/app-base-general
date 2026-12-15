@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 import type { ReactNode } from 'react';
 import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';

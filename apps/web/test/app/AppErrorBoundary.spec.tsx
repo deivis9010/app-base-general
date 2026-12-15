@@ -107,6 +107,6 @@ describe('AppErrorBoundary', () => {
 
     const title = document.title;
 
-    expect(title).toBe('Algo salió mal — Pokbol');
+    expect(title).toBe('Algo salió mal — My App');
   });
 });

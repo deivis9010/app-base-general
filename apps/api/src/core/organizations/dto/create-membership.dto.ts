@@ -1,4 +1,4 @@
-import type { CreateMembershipRequest, MembershipScope } from '@baseball-tournaments/contracts/core';
+import type { CreateMembershipRequest, MembershipScope } from '@app/contracts/core';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsMongoId, IsNotEmpty, IsString, Matches, MaxLength, ValidateNested } from 'class-validator';

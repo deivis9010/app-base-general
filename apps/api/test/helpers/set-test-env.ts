@@ -16,7 +16,7 @@ const UNUSED_TEST_MONGODB_URI = 'mongodb://localhost:27019/?replicaSet=rs0';
 const mongodbUri = nonEmptyEnv(MONGODB_TEST_URI_VAR) ?? nonEmptyEnv(MONGODB_MEMORY_URI_VAR) ?? UNUSED_TEST_MONGODB_URI;
 
 process.env.NODE_ENV = 'test';
-process.env.MONGODB_URI = withDatabaseName(mongodbUri, `baseball-tournaments-test-${randomUUID().slice(0, 8)}`);
+process.env.MONGODB_URI = withDatabaseName(mongodbUri, `app-test-${randomUUID().slice(0, 8)}`);
 process.env.PORT = '3000';
 process.env.CORS_ORIGINS = 'http://localhost:5173';
 process.env.RATE_LIMIT_TTL_MS = '60000';

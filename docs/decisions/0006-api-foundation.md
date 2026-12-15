@@ -6,7 +6,7 @@
 ## Context
 
 Milestone H2 creates `apps/api`, the generic NestJS base that every later module (auth in H6, then the
-baseball domain) builds on: configuration, errors, logging, HTTP security, database, health check and a
+domain) builds on: configuration, errors, logging, HTTP security, database, health check and a
 reference layered module. These choices are copied by every module and are hard to change later, and
 several of them close security gaps (OWASP A02, A05, A09, A10) that are easy to reopen by accident.
 
@@ -121,7 +121,7 @@ several of them close security gaps (OWASP A02, A05, A09, A10) that are easy to 
 ### Deferred
 
 - **Field encryption (AES-256-GCM + HMAC fingerprint)** moves from H2 to the first module that stores
-  sensitive personal data (players' CURP). It must exist before any such field is persisted.
+  sensitive personal data (such as national IDs). It must exist before any such field is persisted.
 
 ## Alternatives considered
 

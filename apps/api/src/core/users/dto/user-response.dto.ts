@@ -6,7 +6,7 @@ import {
   USER_STATUSES,
   type UserResponse,
   type UserStatus,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   PasswordSetupLinkResponseDto,

@@ -1,4 +1,4 @@
-import { ERROR_CODES, PLATFORM_ROLES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, PLATFORM_ROLES } from '@app/contracts/core';
 import { type CanActivate, type ExecutionContext, HttpStatus, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../../../common/decorators/public.decorator';

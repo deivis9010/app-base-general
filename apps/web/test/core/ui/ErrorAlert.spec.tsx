@@ -74,7 +74,7 @@ describe('ErrorAlert', () => {
   });
 
   it('shows the generic text for a code the web does not know', () => {
-    const body = parseErrorResponse({ code: 'ROSTER_DEADLINE_PASSED', message: sensitiveMessage });
+    const body = parseErrorResponse({ code: 'INVOICE_ALREADY_PAID', message: sensitiveMessage });
     if (body === undefined) {
       throw new Error('expected an error body');
     }
@@ -84,6 +84,6 @@ describe('ErrorAlert', () => {
     const alert = screen.getByRole('alert');
 
     expect(alert).toHaveTextContent('Ocurrió un error inesperado. Inténtalo de nuevo.');
-    expect(alert).not.toHaveTextContent(/ROSTER_DEADLINE_PASSED|db-internal-host/);
+    expect(alert).not.toHaveTextContent(/INVOICE_ALREADY_PAID|db-internal-host/);
   });
 });

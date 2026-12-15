@@ -1,4 +1,4 @@
-import { ACCOUNT_PATHS, type AccessTokenResponse, type MeResponse } from '@baseball-tournaments/contracts/core';
+import { ACCOUNT_PATHS, type AccessTokenResponse, type MeResponse } from '@app/contracts/core';
 import { Body, Controller, Get, Header, HttpCode, HttpStatus, Put, Req, Res } from '@nestjs/common';
 import {
   ApiBadRequestResponse,

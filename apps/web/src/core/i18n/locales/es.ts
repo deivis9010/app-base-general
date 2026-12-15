@@ -1,4 +1,4 @@
-import type { PlatformRole } from '@baseball-tournaments/contracts/core';
+import type { PlatformRole } from '@app/contracts/core';
 
 import type { WebErrorCode } from '../../http/error-codes';
 

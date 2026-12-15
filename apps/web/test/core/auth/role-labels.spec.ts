@@ -8,13 +8,13 @@ function fakeT(key: TranslationKey, params?: TranslationParams): string {
   return params === undefined ? key : `${key} ${JSON.stringify(params)}`;
 }
 
-const resolveCaptain: RoleLabelResolver = (role) => (role === 'captain' ? 'roles.board' : undefined);
+const resolveCaptain: RoleLabelResolver = (role) => (role === 'captain' ? 'roles.admin' : undefined);
 
 describe('organizationRoleLabel', () => {
   it('translates the key the app resolver gives for a known role', () => {
     const label = organizationRoleLabel('captain', resolveCaptain, fakeT);
 
-    expect(label).toBe('roles.board');
+    expect(label).toBe('roles.admin');
   });
 
   it('shows the generic text with the raw value for a role the app does not know', () => {

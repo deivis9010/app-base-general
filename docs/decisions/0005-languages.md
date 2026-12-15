@@ -5,8 +5,8 @@
 
 ## Context
 
-The developer and the league speak Spanish. Code, libraries and most technical material are in English,
-and the generic part will become a starter for future projects. The app may later serve English speakers.
+The developer and the first users speak Spanish. Code, libraries and most technical material are in English,
+and the generic part is a base for future projects. The app may later serve English speakers.
 
 ## Decision
 
@@ -16,7 +16,7 @@ and the generic part will become a starter for future projects. The app may late
 - **The UI** is bilingual (Spanish by default, English), with every visible text in
   `apps/web/src/i18n/es.ts` and `en.ts`, never inside components. The browser language is detected and
   each user can choose. A test checks that both files have the same keys.
-- **The API** returns error codes (`ROSTER_DEADLINE_PASSED`), not sentences; the web translates them.
+- **The API** returns error codes (`INVOICE_ALREADY_PAID`), not sentences; the web translates them.
 - **Data** is not translated: team names and the rulebook stay as written.
 - Domain terms are mapped once in [docs/glossary.md](../glossary.md).
 

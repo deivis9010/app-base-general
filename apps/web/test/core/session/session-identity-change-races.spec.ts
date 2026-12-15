@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '../../../src/core/http/api-error';
@@ -83,8 +83,8 @@ function createTab(accounts: readonly MeResponse[], first: MeResponse): Tab {
 
 describe('identity change races with the real session config', () => {
   const first = buildMe();
-  const second = buildMe({ id: SECOND_ID, email: 'board@example.test' });
-  const third = buildMe({ id: THIRD_ID, email: 'umpire@example.test' });
+  const second = buildMe({ id: SECOND_ID, email: 'admin@example.test' });
+  const third = buildMe({ id: THIRD_ID, email: 'guest@example.test' });
   const accounts = [first, second, third];
 
   it('still restores at boot with no identity check in the way', async () => {

@@ -1,21 +1,20 @@
-import { LEAGUE_ROLES } from '@baseball-tournaments/contracts/baseball';
+import { ORGANIZATION_ROLES } from '@app/contracts/domain';
 import { describe, expect, it } from 'vitest';
 
-import { leagueRoleLabel } from '../../src/app/role-labels';
+import { appRoleLabel } from '../../src/app/role-labels';
 
-describe('leagueRoleLabel', () => {
+describe('appRoleLabel', () => {
   it.each([
-    [LEAGUE_ROLES.BOARD, 'roles.board'],
-    [LEAGUE_ROLES.SCORER, 'roles.scorer'],
-    [LEAGUE_ROLES.MANAGER, 'roles.manager'],
-  ])('names the league role %s', (role, key) => {
-    const label = leagueRoleLabel(role);
+    [ORGANIZATION_ROLES.ADMIN, 'roles.admin'],
+    [ORGANIZATION_ROLES.MEMBER, 'roles.member'],
+  ])('names the organization role %s', (role, key) => {
+    const label = appRoleLabel(role);
 
     expect(label).toBe(key);
   });
 
-  it.each(['visitor', 'superAdmin', '', 'toString'])('does not name %j, which is not a league role', (role) => {
-    const label = leagueRoleLabel(role);
+  it.each(['owner', 'superAdmin', '', 'toString'])('does not name %j, which is not an organization role', (role) => {
+    const label = appRoleLabel(role);
 
     expect(label).toBeUndefined();
   });

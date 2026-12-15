@@ -1,4 +1,4 @@
-import { PASSWORD_MAX_LENGTH } from '@baseball-tournaments/contracts/core';
+import { PASSWORD_MAX_LENGTH } from '@app/contracts/core';
 import { screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createBrowserRouter } from 'react-router';

@@ -13,7 +13,7 @@ single-flight refresh seam. This ADR records how they were built and the securit
 
 Forces:
 
-- The repository is public and is meant to become a reusable base: the core cannot know the league
+- The repository is public and is meant to become a reusable base: the core cannot know the domain
   roles, and every choice must be readable in the code.
 - One maintainer, free hosting tiers (one API instance), users mostly on phones, often with several
   tabs open.
@@ -112,7 +112,7 @@ The behavior in detail (endpoints, cookie attributes, audit actions, web session
   filters by the route's organization), the same answer as a missing one, so nothing about it leaks.
 - **Roles are opaque strings in the core.** The composition root registers them with
   `OrganizationsModule.forRoot({ roles, adminRoles })` (`apps/api/src/organization-roles.ts`: the
-  league roles, `board` as admin), and `@OrganizationAdmin()` / `@OrganizationRoles(...)` check
+  domain roles, `admin` as admin), and `@OrganizationAdmin()` / `@OrganizationRoles(...)` check
   memberships against that registry. Platform roles are generic: `platformRoles` holds `superAdmin`.
 - **`superAdmin` passes every organization policy, in any organization**, without a membership.
   The guard does not write an audit entry for that pass; what the super admin writes is audited
@@ -193,7 +193,7 @@ The behavior in detail (endpoints, cookie attributes, audit actions, web session
   query; the route param makes it explicit.
 - **404 also for a non-member organization:** would hide that the organization exists, but the
   organizations will be listed on the public portal anyway, and the 403 tells the user what happened.
-- **Roles as an enum in the core:** the core would import the league roles and break the boundary of
+- **Roles as an enum in the core:** the core would import the domain roles and break the boundary of
   [ADR 0004](0004-generic-domain-boundary.md).
 - **Distributed rate limit store (Redis):** one more service for a single instance.
 - **Before/after values or IPs in the audit log:** personal data stored for years; field names and

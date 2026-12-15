@@ -1,4 +1,4 @@
-import type { Membership, PlatformRole } from '@baseball-tournaments/contracts/core';
+import type { Membership, PlatformRole } from '@app/contracts/core';
 
 /**
  * The account behind the current request, as the session guard loaded it on this request: never

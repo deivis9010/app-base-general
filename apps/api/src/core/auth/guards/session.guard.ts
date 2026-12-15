@@ -1,5 +1,5 @@
 import type { IncomingHttpHeaders } from 'node:http';
-import { ERROR_CODES, USER_STATUSES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, USER_STATUSES } from '@app/contracts/core';
 import { type CanActivate, type ExecutionContext, HttpStatus, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../../../common/decorators/public.decorator';

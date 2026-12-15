@@ -1,8 +1,8 @@
 import type { OrganizationRolesOptions } from './organizations.types';
 
 /**
- * Shape of a role name: a lowercase-led camelCase identifier, at most 32 characters (`board`,
- * `teamManager`). Short and narrow, so a role cannot carry a sentence or personal data. The schema
+ * Shape of a role name: a lowercase-led camelCase identifier, at most 32 characters (`admin`,
+ * `projectManager`). Short and narrow, so a role cannot carry a sentence or personal data. The schema
  * applies it too, as a second line.
  */
 export const ORGANIZATION_ROLE_PATTERN = /^[a-z][A-Za-z0-9]{0,31}$/;

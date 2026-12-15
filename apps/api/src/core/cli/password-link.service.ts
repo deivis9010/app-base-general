@@ -1,4 +1,4 @@
-import { USER_STATUSES } from '@baseball-tournaments/contracts/core';
+import { USER_STATUSES } from '@app/contracts/core';
 import { Injectable } from '@nestjs/common';
 import type { AuditContext } from '../audit-log/audit-actor';
 import type { IssuedPasswordSetupLink } from '../auth/password-setup.types';

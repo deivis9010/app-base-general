@@ -1,4 +1,4 @@
-import { ERROR_CODES, USER_STATUSES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, USER_STATUSES } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { AppError } from '../../common/errors/app-error';
 import { Clock } from '../../common/time/clock';

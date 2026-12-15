@@ -5,100 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
+Base extracted from the first project at `base-v1.0.0`, with its domain removed.
+
 ### Added
 
-- Monorepo skeleton with npm workspaces, strict TypeScript, ESLint, Prettier, husky, lint-staged and commitlint.
-- Local MongoDB replica set with Docker Compose.
-- Project memory for AI and people: `CLAUDE.md`, architecture, status, glossary, standards, AI workflow guide and domain docs.
-- ADRs 0001–0005: recording decisions, stack, npm workspaces, generic/domain boundary, languages.
-- Claude Code tooling: `planner`, `developer` and `tester` agents, eight skills (`/iterate` and others), rules by folder, `educational` output style, and hooks that format edited files and block access to secrets.
-- `npm run check` script that runs lint, typecheck and format check in sequence.
-- API base in `apps/api` (NestJS 12): environment validated at startup (`NODE_ENV` required), coded error
-  responses `{ code, message?, details? }`, structured logs with pino and `x-request-id`, helmet, CORS
-  allow-list, rate limit, 100 kb JSON body limit, JSON 404 outside `/api`, MongoDB connection with
-  `sanitizeFilter` and `strictQuery: 'throw'`, `GET /api/health`, Swagger at `/api/docs` in development,
-  and the reference `/api/examples` module (development and test only). Jest unit, integration and e2e
-  tests on an in-memory MongoDB. `npm run dev -w @baseball-tournaments/api` starts it in watch mode.
-- ADR 0006: API foundation.
-- Web base in `apps/web` (React 19 + Vite + react-bootstrap): own typed i18n es/en with a language
-  selector, coded errors shown as translated text, an HTTP client with a dev `/api` proxy to the API,
-  an in-memory access token with a single-flight refresh, public and admin layouts with a skip link and
-  a bottom nav on phones, a router with home, admin placeholder and 404 pages, focus moved to the page
-  heading and a tab title per route, a PWA manifest with provisional Pokbol icons (no service worker),
-  and accessibility fixes (focus visible above the bottom bar, strong focus rings, darker primary
-  color). Vitest and Testing Library tests. `npm run dev -w @baseball-tournaments/web` starts it.
-- ADR 0007: web foundation.
-- Shared contracts package `packages/contracts`, built as ESM to `dist` with the `./core` and
-  `./baseball` entry points only: generic error codes grouped by area, error body and validation
-  `details` types, pagination, health and `example` shapes, the platform roles and a generic
-  `Membership`. Vitest and type tests. `npm run build:contracts` builds it and
-  `npm run dev -w @baseball-tournaments/contracts` rebuilds it on change.
-- League roles (`board`, `scorer`, `manager`) and `LeagueMembership` on the baseball side of the
-  contracts.
-- `isValidationErrorDetails` in the web to narrow the `details` of a `VALIDATION_FAILED` error.
-- Spanish and English texts for the `example` module error codes.
-- ADR 0008: contracts package.
-- GitHub Actions workflows: CI (`ci-quality`, `ci-test` with the coverage reports as an artifact,
-  `ci-build`), CodeQL (`codeql-analyze`, `security-extended`) and Security (`security-audit` with
-  `npm audit` and `npm audit signatures`, `security-gitleaks`, `security-dependency-review` for runtime and development dependencies). Actions
-  are pinned by commit SHA, tokens are read-only by default and dependencies install with
-  `npm ci --ignore-scripts`.
-- Dependabot version updates for npm and GitHub Actions, weekly, grouped, with a cooldown.
-- Pull request template with the definition of done, issue forms for bugs and features, and
-  `SECURITY.md` with private vulnerability reporting.
-- Ruleset for `main` as code in `.github/rulesets/main.json`: pull requests only, the seven checks
-  required, branch up to date, no force push or deletion, no bypass.
-- CI and branch protection guide (`docs/guides/ci-and-branch-protection.md`) and ADR 0009: CI and
-  supply chain.
-- API authentication: `POST /api/auth/login`, `/refresh` and `/logout` with short-lived HS256 access
-  tokens and a rotated refresh token in a `__Secure-refresh_token` cookie (reuse detection, idle and
-  absolute expiry), CSRF checks on the cookie routes, argon2id password hashing, account lockout after
-  5 failures and a separate auth rate limit.
-- Users, organizations and memberships with opaque organization roles registered by the app; global
-  deny-by-default guards that require exactly one access policy per route (`@Authenticated`,
-  `@PlatformRoles`, `@OrganizationMember`, `@OrganizationAdmin`, `@OrganizationRoles`).
-- `GET /api/me` and `PUT /api/me/password`; super admin routes for organizations, users, memberships
-  and one-use password setup links; `POST /api/auth/password-reset`.
-- Append-only audit log for auth, user and organization events (`auth.*` entries expire after 365 days).
-- `seed` and `password-link` commands for the API, guarded in production by a CLI flag plus
-  `CLI_ALLOW_PRODUCTION=true` (`docs/guides/admin-commands.md`).
-- Web session: the real refresh endpoint with the CSRF header, refreshes serialized across tabs with a
-  Web Lock, session events shared across tabs, and no request replayed under another identity.
-- Web sign in page, session provider and controller, and protected admin routes that redirect to sign
-  in (with a safe `next` path) or show a 403 page.
-- Web account pages: my account, change password (forced when required) and reset password with a
-  one-use link.
-- ADR 0010: authentication and organizations.
-- Demo deploy: a Cloudflare Pages Function proxies `/api/*` to the API on Render, so the web keeps a
-  relative `/api` and the refresh cookie stays first-party; the API trusts the client IP it forwards
-  only with the shared `EDGE_PROXY_SECRET`.
-- Security headers (CSP, HSTS, `X-Frame-Options`, `X-Robots-Tag: noindex`) and immutable asset caching
-  for the web on Cloudflare Pages (`apps/web/public/_headers`).
-- `sync-indexes` command for the API (diff by default, `--apply` to sync, double production key).
-- Render Blueprint `render.yaml` for the API (free plan, deploy after CI checks pass).
-- Deploy guide (`docs/guides/deploy.md`): variables, first deploy, verification, rotation, rollback
-  and troubleshooting, checked on the first deploy.
-- ADR 0011: demo deployment.
-
-### Changed
-
-- The local MongoDB of Docker Compose listens on port 27019 (was 27017), published on `127.0.0.1` only,
-  and pins the `mongo:8.2` image (was `mongo:8`), the same version as the test server.
-- The API and the web take their error codes and request and response shapes from the contracts
-  package; the API DTOs implement the contract types.
-- The root `typecheck`, `test` and `build` scripts, `prepare` and the pre-commit hook build the
-  contracts first; `check` runs typecheck, then lint, then format check.
-- The web's error body parser keeps `details` only when it is a plain object.
-- The web `typecheck` script runs the app, node and test projects and fails at the end, so an error in
-  one no longer hides the others.
-- The reference `example` module moves to `/api/organizations/:organizationId/examples` and is scoped
-  by organization; `ExampleResponse` gains `organizationId`.
-- Pagination caps `page` at `MAX_PAGE` (1000).
-- Mongoose `autoIndex` is off in production; indexes are built with `sync-indexes`.
-
-### Security
-
-- `npm audit` findings in dev tooling fixed (20 to 0, one critical): `cross-spawn` updated, and root
-  `overrides` force patched `glob` and `minimatch` until Jest, `test-exclude` and `@nestjs/cli` use them.
-- `mongodb-memory-server-core` 12 for the API tests drops a nested `mongodb` driver 7.5.0 with critical
-  advisories (GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm); the tests keep the MongoDB 8.2.6 server.
+- Monorepo with npm workspaces, strict TypeScript, ESLint (no `any`, generic/domain boundary),
+  Prettier, husky, lint-staged and commitlint, and a local MongoDB replica set with Docker Compose.
+- API base (NestJS): validated configuration, coded errors, structured logs, HTTP security, MongoDB
+  with query hardening, health check, OpenAPI in development and a reference layered `example` module.
+- Web base (React + Vite + Bootstrap): typed i18n es/en, HTTP client with token refresh, public and
+  admin layouts, accessibility defaults and an installable PWA manifest with neutral icons.
+- Shared contracts package (`@app/contracts/core` and `@app/contracts/domain`) with error codes,
+  pagination, auth and organization shapes, and example organization roles.
+- CI and supply chain: GitHub Actions (quality, tests, build), CodeQL, `npm audit`, gitleaks,
+  dependency review, Dependabot, the `main` ruleset as code, issue forms and a security policy.
+- Auth, users, organizations with roles registered by the app, and an append-only audit log, with
+  sign in, my account, password change and reset by link in the web, plus `seed`, `password-link`
+  and `sync-indexes` commands.
+- Demo deploy on Cloudflare Pages (with an `/api` proxy and security headers), Render and MongoDB Atlas.
+- AI tooling: `CLAUDE.md`, project docs, ADRs, standards, and Claude Code agents, skills, rules and hooks.

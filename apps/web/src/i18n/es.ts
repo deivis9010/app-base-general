@@ -9,8 +9,8 @@ import { mergeMessages } from '../core/i18n/merge-messages';
 export const es = mergeMessages(coreEs, {
   app: {
     // The brand is not translated.
-    name: 'Pokbol',
-    tagline: 'Tu liga, al día',
+    name: 'My App',
+    tagline: 'Tu proyecto, listo para crecer',
   },
   nav: {
     home: 'Inicio',
@@ -20,21 +20,19 @@ export const es = mergeMessages(coreEs, {
   },
   home: {
     title: 'Inicio',
-    description:
-      'Pronto podrás consultar aquí el calendario, los resultados, las posiciones y las estadísticas del torneo.',
+    description: 'Esta es la página de inicio. Aquí aparecerá el contenido público de tu proyecto.',
   },
   admin: {
     title: 'Administración',
-    description: 'Aquí administrarás la liga, los torneos, los equipos y los partidos. Disponible pronto.',
+    description: 'Aquí administrarás los datos de tu proyecto. Disponible pronto.',
     notFound: {
       home: 'Ir a administración',
     },
   },
-  // Names of the league roles (`LEAGUE_ROLES`), shown by "my account" through `app/role-labels.ts`.
+  // Names of the organization roles (`ORGANIZATION_ROLES`), shown by "my account" through `app/role-labels.ts`.
   roles: {
-    board: 'Directivo',
-    scorer: 'Anotador',
-    manager: 'Manager',
+    admin: 'Administrador',
+    member: 'Miembro',
   },
 });
 

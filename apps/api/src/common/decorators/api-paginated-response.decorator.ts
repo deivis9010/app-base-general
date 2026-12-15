@@ -1,4 +1,4 @@
-import { MAX_PAGE, MAX_PAGE_LIMIT } from '@baseball-tournaments/contracts/core';
+import { MAX_PAGE, MAX_PAGE_LIMIT } from '@app/contracts/core';
 import { applyDecorators, type Type } from '@nestjs/common';
 import { ApiExtraModels, ApiOkResponse, getSchemaPath } from '@nestjs/swagger';
 

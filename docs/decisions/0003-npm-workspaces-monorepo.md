@@ -6,15 +6,15 @@
 ## Context
 
 The API and the web share types (roles, error codes, request and response shapes) and, later, pure
-baseball rules. Keeping them in one repository lets an agent see both sides of a change at once.
+domain rules. Keeping them in one repository lets an agent see both sides of a change at once.
 
 ## Decision
 
 One repository with npm workspaces: `apps/*` and `packages/*`. No Nx or Turborepo for now.
 
 - Root scripts run in every workspace (`npm run test --workspaces --if-present`).
-- Shared packages are imported by name (`@baseball-tournaments/contracts`). Note (H4): the contracts
-  package has no root entry; it is imported by subpath (`/core`, `/baseball`), see
+- Shared packages are imported by name (`@app/contracts`). Note (H4): the contracts
+  package has no root entry; it is imported by subpath (`/core`, `/domain`), see
   [ADR 0008](0008-contracts-package.md).
 - CI installs with `npm ci` from the lock file.
 - Because npm hoists packages, an undeclared dependency would still resolve locally. The ESLint rule

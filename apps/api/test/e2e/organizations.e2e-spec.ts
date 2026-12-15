@@ -98,7 +98,7 @@ describe('Organizations and memberships (e2e)', () => {
     });
 
     it('rejects a slug with uppercase letters or spaces with 400 VALIDATION_FAILED', async () => {
-      const response = await asUser(superAdminToken).post('/api/organizations', { name: 'Fake', slug: 'Fake League' });
+      const response = await asUser(superAdminToken).post('/api/organizations', { name: 'Fake', slug: 'Fake Org' });
 
       expect(response.status).toBe(400);
       expectErrorBody(response.body, 'VALIDATION_FAILED');

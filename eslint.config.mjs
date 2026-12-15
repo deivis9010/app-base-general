@@ -8,25 +8,25 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 /**
- * Domain (baseball) code must never be imported from generic code.
+ * Domain code must never be imported from generic code.
  * Generic code lives in `core/` and `common/`; domain code in `modules/`,
- * `features/` and the rules package. Keeping this boundary makes it possible
- * to extract the generic part into a reusable starter later.
+ * `features/` and `packages/contracts/src/domain`. Keeping this boundary makes
+ * it possible to reuse the generic part as a base for other projects.
  */
 const domainImportPatterns = [
   {
-    group: ['**/modules/**', '**/features/**', '@baseball-tournaments/rules', '@baseball-tournaments/rules/**'],
+    group: ['**/modules/**', '**/features/**'],
     message: 'Generic code (core/, common/) must not import domain code. See docs/decisions (generic/domain boundary).',
   },
   {
-    group: ['@baseball-tournaments/contracts/baseball', '@baseball-tournaments/contracts/baseball/**'],
+    group: ['@app/contracts/domain', '@app/contracts/domain/**'],
     message: 'Generic code must only use the core part of the contracts.',
   },
   {
-    // Relative paths such as `../baseball/index.js` (the contracts package keeps both parts side by side).
-    group: ['**/baseball', '**/baseball/**'],
+    // Relative paths such as `../domain/index.js` (the contracts package keeps both parts side by side).
+    group: ['**/domain', '**/domain/**'],
     message:
-      'Generic code must not import the baseball part by relative path. See docs/decisions (generic/domain boundary).',
+      'Generic code must not import the domain part by relative path. See docs/decisions (generic/domain boundary).',
   },
 ];
 

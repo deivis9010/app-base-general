@@ -1,4 +1,4 @@
-import { ERROR_CODES, PLATFORM_ROLES, USER_STATUSES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, PLATFORM_ROLES, USER_STATUSES } from '@app/contracts/core';
 import { Injectable } from '@nestjs/common';
 import { DuplicateKeyError } from '../../common/database/duplicate-key-error';
 import { AppError } from '../../common/errors/app-error';

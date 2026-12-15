@@ -32,7 +32,7 @@ describe('translateError', () => {
   it('shows the generic text for a code the web does not know', () => {
     const t = spanishT();
 
-    const text = translateError(new ApiError({ status: 409, code: 'ROSTER_DEADLINE_PASSED' }), t);
+    const text = translateError(new ApiError({ status: 409, code: 'INVOICE_ALREADY_PAID' }), t);
 
     expect(text).toBe(messages.es.errors.UNKNOWN);
   });

@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '../../../src/core/http/api-error';
@@ -11,7 +11,7 @@ import { createSessionController } from '../../../src/core/session/session-contr
 import { buildMe, fakeAccessToken } from '../../builders/me-response';
 import { createChannelHub, createFakeSession } from '../../helpers/fake-session';
 
-const CREDENTIALS = { email: 'board@example.test', password: 'not-a-real-password' };
+const CREDENTIALS = { email: 'admin@example.test', password: 'not-a-real-password' };
 const OTHER_USER_ID = '665f1c2a9b1e8a00dddddddd';
 
 async function flush(): Promise<void> {
@@ -35,7 +35,7 @@ describe('identity window after another tab signs in', () => {
     async (_label, restoreRefreshFails) => {
       const hub = createChannelHub();
       const previous = buildMe();
-      const next = buildMe({ id: OTHER_USER_ID, email: 'board@example.test' });
+      const next = buildMe({ id: OTHER_USER_ID, email: 'admin@example.test' });
       let cookieAccount: MeResponse = previous;
       // Refresh 0 is the boot and answers at once. Refresh 1 is the restore after `signedIn` and refresh 2
       // the one of the request's 401; they wait and are released in that order, like the FIFO lock.
@@ -100,7 +100,7 @@ describe('identity window after another tab signs in', () => {
       cookieAccount = next;
       await other.controller.signIn(CREDENTIALS);
       // The UI of the previous account is still mounted: a save started now...
-      const save = apiClient.post('/games/fake-game/result', { body: { home: 3, away: 2 } }).catch(() => 'rejected');
+      const save = apiClient.post('/invoices/fake-invoice/payment', { body: { amount: 3 } }).catch(() => 'rejected');
       await flush();
       for (const release of heldRefreshes.splice(0)) {
         release();

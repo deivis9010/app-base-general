@@ -1,4 +1,4 @@
-import { ERROR_CODES, USER_STATUSES, type ValidationErrorDetails } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, USER_STATUSES, type ValidationErrorDetails } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import type { ClientSession } from 'mongoose';
 import { DuplicateKeyError } from '../../common/database/duplicate-key-error';

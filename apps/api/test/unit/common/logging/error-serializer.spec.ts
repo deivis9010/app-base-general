@@ -11,7 +11,7 @@ function fakeDuplicateKeyDriverError(): mongo.MongoServerError {
       codeName: 'DuplicateKey',
       errmsg: `E11000 dup key: { name: "${FAKE_VALUE}" }`,
     }),
-    { keyPattern: { tournamentId: 1, name: 1 }, keyValue: { tournamentId: 'fake', name: FAKE_VALUE } },
+    { keyPattern: { projectId: 1, name: 1 }, keyValue: { projectId: 'fake', name: FAKE_VALUE } },
   );
 }
 
@@ -30,7 +30,7 @@ describe('serializeError', () => {
       message: OMITTED_DRIVER_MESSAGE,
       code: 11000,
       codeName: 'DuplicateKey',
-      keyFields: ['tournamentId', 'name'],
+      keyFields: ['projectId', 'name'],
     });
     expect(JSON.stringify(serialized)).not.toContain(FAKE_VALUE);
   });

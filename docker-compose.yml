@@ -10,7 +10,7 @@ services:
   mongo:
     # Same major.minor as the mongodb-memory-server binary of the tests (8.2.x).
     image: mongo:8.2
-    container_name: baseball-tournaments-mongo
+    container_name: app-mongo
     command: ['--replSet', 'rs0', '--bind_ip_all', '--port', '27019']
     # Published on 127.0.0.1 only: the database has no authentication, keep it off the LAN.
     ports:

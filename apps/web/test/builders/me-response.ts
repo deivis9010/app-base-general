@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 
 /** Invented account id (ObjectId shape). */
 export const FAKE_USER_ID = '665f1c2a9b1e8a0012345678';
@@ -7,9 +7,9 @@ export const FAKE_USER_ID = '665f1c2a9b1e8a0012345678';
 export function buildMe(overrides: Partial<MeResponse> = {}): MeResponse {
   return {
     id: FAKE_USER_ID,
-    email: 'scorer@example.test',
+    email: 'member@example.test',
     platformRoles: [],
-    memberships: [{ organizationId: '665f1c2a9b1e8a0087654321', role: 'scorer' }],
+    memberships: [{ organizationId: '665f1c2a9b1e8a0087654321', role: 'member' }],
     mustChangePassword: false,
     ...overrides,
   };

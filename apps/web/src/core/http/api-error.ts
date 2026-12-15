@@ -1,4 +1,4 @@
-import type { ErrorDetails } from '@baseball-tournaments/contracts/core';
+import type { ErrorDetails } from '@app/contracts/core';
 
 import type { ErrorResponseBody } from './is-error-response';
 

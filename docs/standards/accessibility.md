@@ -8,7 +8,7 @@ Applies from H3. Target: WCAG 2.2 level AA. Most use happens on a phone, outdoor
 - Touch targets at least 44 × 44 px; enough spacing between actions in score capture.
 - Everything works with the keyboard and shows a visible focus.
 - Images have `alt`; decorative ones have `alt=""`.
-- Tables (standings, box scores) use `<th>` with `scope` and a caption.
+- Tables (rankings, reports) use `<th>` with `scope` and a caption.
 - Do not rely on hover. Do not disable zoom.
 - The `lang` attribute follows the selected language (`es` or `en`).
 - Component tests query by role and label (`getByRole`, `getByLabelText`), which also checks accessibility.

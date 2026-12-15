@@ -3,7 +3,7 @@ import {
   type OrganizationResponse,
   type PaginatedResponse,
   PLATFORM_ROLES,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query, Req } from '@nestjs/common';
 import {
   ApiBadRequestResponse,

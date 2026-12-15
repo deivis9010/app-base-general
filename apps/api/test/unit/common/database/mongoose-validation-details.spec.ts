@@ -1,4 +1,4 @@
-import { INVALID_FIELD_PLACEHOLDER, MAX_FIELD_ERRORS } from '@baseball-tournaments/contracts/core';
+import { INVALID_FIELD_PLACEHOLDER, MAX_FIELD_ERRORS } from '@app/contracts/core';
 import { describe, expect, it } from '@jest/globals';
 import { Error as MongooseError } from 'mongoose';
 import { toMongooseValidationDetails } from '../../../../src/common/database/mongoose-validation-details';

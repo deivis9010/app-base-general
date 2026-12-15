@@ -1,6 +1,6 @@
 /**
  * Optional narrowing of a membership to one resource inside the organization, for example
- * `{ type: 'team', id }`. Generic on purpose: the domain decides which `type` values exist and what
+ * `{ type: 'project', id }`. Generic on purpose: the domain decides which `type` values exist and what
  * they mean.
  */
 export interface MembershipScope {
@@ -10,7 +10,7 @@ export interface MembershipScope {
 
 /**
  * A role held by an account inside one organization. The generic code only knows that an
- * organization exists; the domain supplies the role union as `TRole` (for example the league roles).
+ * organization exists; the domain supplies the role union as `TRole` (for example `admin` or `member`).
  * One account may hold several memberships.
  */
 export interface Membership<TRole extends string> {

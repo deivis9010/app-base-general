@@ -16,7 +16,7 @@ describe('isMeResponse', () => {
     ['a super admin with a display name', buildMe({ platformRoles: ['superAdmin'], displayName: 'Test Admin' })],
     [
       'a scoped membership',
-      buildMe({ memberships: [{ organizationId: 'org', role: 'manager', scope: { type: 'team', id: 't1' } }] }),
+      buildMe({ memberships: [{ organizationId: 'org', role: 'member', scope: { type: 'team', id: 't1' } }] }),
     ],
   ])('accepts %s', (_label, body) => {
     const valid = isMeResponse(body);
@@ -36,7 +36,7 @@ describe('isMeResponse', () => {
     ['a membership that is not an object', { ...buildMe(), memberships: ['org'] }],
     [
       'a malformed scope',
-      { ...buildMe(), memberships: [{ organizationId: 'org', role: 'manager', scope: { type: 'team' } }] },
+      { ...buildMe(), memberships: [{ organizationId: 'org', role: 'member', scope: { type: 'team' } }] },
     ],
     ['a missing mustChangePassword', { ...buildMe(), mustChangePassword: 'no' }],
   ])('rejects %s', (_label, body) => {
