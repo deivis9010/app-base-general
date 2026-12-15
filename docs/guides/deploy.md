@@ -122,23 +122,23 @@ are not served by it. Open the Pages flow directly:
 Delete) before creating the Pages project with the same name.
 
 **The project name is the URL and cannot be changed.** It defaults to the repository name
-(`baseball-tournaments.pages.dev`). Type the name you want (`<project>`) before saving; to change it
+(`<repo-name>.pages.dev`). Type the name you want (`<project>`) before saving; to change it
 later, delete the project and create it again.
 
 1. Connect GitHub (give Cloudflare access to this repository only), pick the repository, production
    branch `main`, project name `<project>`.
 2. Build settings:
 
-   | Setting                   | Value                                                                                                          |
-   | ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-   | Framework preset          | None (not "React (Vite)")                                                                                      |
-   | Build command             | `cd ../.. && npm ci --ignore-scripts && npm run build:contracts && npm run build -w @baseball-tournaments/web` |
-   | Build output directory    | `dist` (relative to the root directory, so `apps/web/dist`)                                                    |
-   | Root directory (advanced) | `apps/web`                                                                                                     |
-   | Environment variables     | `NODE_VERSION` = `24`, `SKIP_DEPENDENCY_INSTALL` = `true`                                                      |
+   | Setting                   | Value                                                                                         |
+   | ------------------------- | --------------------------------------------------------------------------------------------- |
+   | Framework preset          | None (not "React (Vite)")                                                                     |
+   | Build command             | `cd ../.. && npm ci --ignore-scripts && npm run build:contracts && npm run build -w @app/web` |
+   | Build output directory    | `dist` (relative to the root directory, so `apps/web/dist`)                                   |
+   | Root directory (advanced) | `apps/web`                                                                                    |
+   | Environment variables     | `NODE_VERSION` = `24`, `SKIP_DEPENDENCY_INSTALL` = `true`                                     |
 
    The Function directory is then `apps/web/functions`, found automatically; `functions/api/[[path]].ts`
-   serves every `/api/*` path and resolves `@baseball-tournaments/contracts/core` from the root
+   serves every `/api/*` path and resolves `@app/contracts/core` from the root
    `node_modules`. `public/_headers` is copied to `dist/_headers` by Vite.
 
 3. **Save and Deploy** (2 to 4 minutes). Then `https://<project>.pages.dev` shows the home page and
@@ -201,7 +201,7 @@ workspace: give it access to this repository only.
    startup, the log names the invalid variables and the failed constraint, never the values (for
    example `Invalid environment variables: CORS_ORIGINS (isOrigin)`).
 6. Note the service URL `https://<service>.onrender.com` (the service name in `render.yaml` is
-   `baseball-tournaments-api`; Render adds a suffix if the name is taken), and check it:
+   `app-api`, renamed per project; Render adds a suffix if the name is taken), and check it:
 
    ```bash
    curl -i https://<service>.onrender.com/api/health
@@ -239,7 +239,7 @@ Bash (Git Bash, macOS, Linux):
 ```bash
 git switch main && git pull --ff-only
 git log -1 --format=%H    # must match the commit of the live Render deploy
-npm ci --ignore-scripts && npm run build:contracts && npm run build -w @baseball-tournaments/api
+npm ci --ignore-scripts && npm run build:contracts && npm run build -w @app/api
 
 read -rs MONGODB_URI && export MONGODB_URI            # paste the Atlas URI; nothing is shown
 case "$MONGODB_URI" in */<app-db>|*/<app-db>\?*) echo "URI ok" ;; *) echo "URI has no /<app-db>" ;; esac
@@ -247,14 +247,14 @@ export NODE_ENV=production CLI_ALLOW_PRODUCTION=true CORS_ORIGINS=https://<proje
 export JWT_ACCESS_SECRET="$(node -e "process.stdout.write(require('node:crypto').randomBytes(48).toString('base64url'))")"
 
 # Indexes: diff, read it, apply, diff again (last line: "All indexes in sync")
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production --apply
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production
+npm run sync-indexes -w @app/api -- --allow-production
+npm run sync-indexes -w @app/api -- --allow-production --apply
+npm run sync-indexes -w @app/api -- --allow-production
 
 # First super admin (password: 12 to 128 characters, not the email; changed at first sign in)
 export SEED_ADMIN_EMAIL=<admin-email>
 read -rs SEED_ADMIN_PASSWORD && export SEED_ADMIN_PASSWORD   # type it; nothing is shown
-npm run seed -w @baseball-tournaments/api -- --allow-production
+npm run seed -w @app/api -- --allow-production
 
 unset MONGODB_URI NODE_ENV CLI_ALLOW_PRODUCTION CORS_ORIGINS JWT_ACCESS_SECRET SEED_ADMIN_EMAIL SEED_ADMIN_PASSWORD
 ```
@@ -264,19 +264,19 @@ PowerShell 7.1 or later (`-MaskInput`):
 ```powershell
 git switch main; git pull --ff-only
 git log -1 --format=%H    # must match the commit of the live Render deploy
-npm ci --ignore-scripts; npm run build:contracts; npm run build -w @baseball-tournaments/api
+npm ci --ignore-scripts; npm run build:contracts; npm run build -w @app/api
 
 $env:MONGODB_URI = Read-Host -MaskInput 'Atlas URI'   # nothing is shown
 $env:NODE_ENV = 'production'; $env:CLI_ALLOW_PRODUCTION = 'true'; $env:CORS_ORIGINS = 'https://<project>.pages.dev'
 $env:JWT_ACCESS_SECRET = node -e "process.stdout.write(require('node:crypto').randomBytes(48).toString('base64url'))"
 
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production --apply
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production
+npm run sync-indexes -w @app/api -- --allow-production
+npm run sync-indexes -w @app/api -- --allow-production --apply
+npm run sync-indexes -w @app/api -- --allow-production
 
 $env:SEED_ADMIN_EMAIL = '<admin-email>'
 $env:SEED_ADMIN_PASSWORD = Read-Host -MaskInput 'Admin password'
-npm run seed -w @baseball-tournaments/api -- --allow-production
+npm run seed -w @app/api -- --allow-production
 
 Remove-Item Env:MONGODB_URI, Env:NODE_ENV, Env:CLI_ALLOW_PRODUCTION, Env:CORS_ORIGINS, Env:JWT_ACCESS_SECRET, Env:SEED_ADMIN_EMAIL, Env:SEED_ADMIN_PASSWORD
 ```

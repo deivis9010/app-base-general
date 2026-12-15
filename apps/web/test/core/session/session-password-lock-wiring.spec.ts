@@ -1,4 +1,4 @@
-import type { AccessTokenResponse } from '@baseball-tournaments/contracts/core';
+import type { AccessTokenResponse } from '@app/contracts/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { changePassword, fetchMe, PASSWORD_CHANGE_TIMEOUT_MS } from '../../../src/core/auth/account-api';

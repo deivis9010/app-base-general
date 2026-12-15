@@ -1,4 +1,4 @@
-import { COMMON_ERROR_CODES, type ErrorCode, type ErrorResponse } from '@baseball-tournaments/contracts/core';
+import { COMMON_ERROR_CODES, type ErrorCode, type ErrorResponse } from '@app/contracts/core';
 
 /**
  * Edge proxy of `/api/*` to the API origin, run as a Cloudflare Pages Function. The web keeps calling

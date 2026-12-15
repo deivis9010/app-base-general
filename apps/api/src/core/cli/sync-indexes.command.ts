@@ -2,8 +2,7 @@ import type { IndexSyncResult, IndexSyncService, IndexToCreate, ModelIndexSync }
 import { type CommandOutput, describeError, EXIT_CODES, type ExitCode } from './cli-command';
 import { preflight } from './command-preflight';
 
-export const SYNC_INDEXES_USAGE =
-  'Usage: npm run sync-indexes -w @baseball-tournaments/api [-- [--apply] [--allow-production]]';
+export const SYNC_INDEXES_USAGE = 'Usage: npm run sync-indexes -w @app/api [-- [--apply] [--allow-production]]';
 
 /** Flag that switches from the diff (default, writes nothing) to the sync. */
 export const APPLY_FLAG = 'apply';

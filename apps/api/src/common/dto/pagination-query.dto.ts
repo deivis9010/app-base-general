@@ -1,10 +1,4 @@
-import {
-  DEFAULT_PAGE,
-  DEFAULT_PAGE_LIMIT,
-  MAX_PAGE,
-  MAX_PAGE_LIMIT,
-  type PaginationQuery,
-} from '@baseball-tournaments/contracts/core';
+import { DEFAULT_PAGE, DEFAULT_PAGE_LIMIT, MAX_PAGE, MAX_PAGE_LIMIT, type PaginationQuery } from '@app/contracts/core';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsInt, Max, Min } from 'class-validator';

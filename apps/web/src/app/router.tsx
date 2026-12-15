@@ -17,7 +17,7 @@ import { AppErrorBoundary } from './AppErrorBoundary';
 import { adminNavItems, publicNavItems } from './nav-items';
 import { AdminHomePage } from './pages/AdminHomePage';
 import { HomePage } from './pages/HomePage';
-import { leagueRoleLabel } from './role-labels';
+import { appRoleLabel } from './role-labels';
 
 /** Paths the session flow moves between. */
 export const APP_PATHS = {
@@ -80,7 +80,7 @@ export const routes: RouteObject[] = [
                     <MyAccountPage
                       appNameKey="app.name"
                       changePasswordPath={APP_PATHS.PASSWORD_CHANGE}
-                      roleLabel={leagueRoleLabel}
+                      roleLabel={appRoleLabel}
                     />
                   </RequireSession>
                 ),

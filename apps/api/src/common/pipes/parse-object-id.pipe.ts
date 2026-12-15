@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ValidationErrorDetails } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type ValidationErrorDetails } from '@app/contracts/core';
 import { type ArgumentMetadata, HttpStatus, Injectable, type PipeTransform } from '@nestjs/common';
 import { AppError } from '../errors/app-error';
 import { toSafeField } from '../errors/validation-exception.factory';

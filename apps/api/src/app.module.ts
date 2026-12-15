@@ -34,7 +34,7 @@ import { ORGANIZATION_ROLES_OPTIONS } from './organization-roles';
     AuthModule,
     UserAdministrationModule,
     // Composition: the core treats organization roles as opaque strings; the app registers the
-    // league roles here (outside core/, so it may import the baseball contracts; see organization-roles.ts).
+    // example domain roles here (outside core/, so it may import the domain contracts; see organization-roles.ts).
     OrganizationsModule.forRoot(ORGANIZATION_ROLES_OPTIONS),
     // Reference module of the layered pattern: never served in production (allow-list of environments).
     importInNodeEnvs(ExampleModule, EXAMPLE_MODULE_NODE_ENVS),

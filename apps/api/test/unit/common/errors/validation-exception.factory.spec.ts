@@ -1,4 +1,4 @@
-import { INVALID_FIELD_PLACEHOLDER, MAX_FIELD_ERRORS } from '@baseball-tournaments/contracts/core';
+import { INVALID_FIELD_PLACEHOLDER, MAX_FIELD_ERRORS } from '@app/contracts/core';
 import { describe, expect, it } from '@jest/globals';
 import { plainToInstance, Type } from 'class-transformer';
 import { IsInt, IsString, MinLength, ValidateNested, ValidationError, validateSync } from 'class-validator';

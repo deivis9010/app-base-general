@@ -18,7 +18,7 @@ describe('PublicLayout', () => {
 
     const banner = screen.getByRole('banner');
 
-    expect(within(banner).getByRole('link', { name: 'Pokbol' })).toHaveAttribute('href', '/');
+    expect(within(banner).getByRole('link', { name: 'My App' })).toHaveAttribute('href', '/');
   });
 
   it('renders the routed content inside the main landmark', () => {

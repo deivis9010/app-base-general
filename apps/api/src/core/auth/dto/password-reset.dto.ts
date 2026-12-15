@@ -1,8 +1,4 @@
-import {
-  PASSWORD_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-  type PasswordResetRequest,
-} from '@baseball-tournaments/contracts/core';
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, type PasswordResetRequest } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, Length, MaxLength, MinLength } from 'class-validator';
 import type { PasswordResetInput } from '../password-setup.types';

@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Pokbol",
-  "short_name": "Pokbol",
-  "description": "Pokbol: tu liga, al día. Rosters, calendario, resultados, posiciones y estadísticas de torneos de béisbol amateur.",
+  "name": "My App",
+  "short_name": "My App",
+  "description": "My App: tu proyecto, listo para crecer.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "/",

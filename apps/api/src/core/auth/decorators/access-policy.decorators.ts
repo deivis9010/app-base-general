@@ -1,4 +1,4 @@
-import type { PlatformRole } from '@baseball-tournaments/contracts/core';
+import type { PlatformRole } from '@app/contracts/core';
 import { type CustomDecorator, SetMetadata } from '@nestjs/common';
 
 /** Metadata key of the access policies of a route or controller (an array, see `addAccessPolicy`). */
@@ -61,8 +61,8 @@ export const OrganizationAdmin = (): AccessPolicyDecorator => addAccessPolicy({ 
 
 /**
  * A membership with one of `roles` in the route's organization. The core treats roles as opaque
- * strings: the domain passes its own (for example the league roles). A scoped membership (a team
- * manager) passes too; narrowing to its scope is the service's job.
+ * strings: the domain passes its own (for example `admin` or `member`). A scoped membership (one
+ * limited to a single resource) passes too; narrowing to its scope is the service's job.
  */
 export const OrganizationRoles = (...roles: string[]): AccessPolicyDecorator =>
   addAccessPolicy({ kind: 'organizationRoles', roles });

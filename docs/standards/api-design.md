@@ -5,9 +5,9 @@ Applies from H2.
 ## Routes
 
 - Every route is under `/api`. Resources are plural nouns; actions that are not CRUD are sub-resources
-  with a verb only when unavoidable: `POST /api/games/:gameId/reports/:reportId/approval`.
+  with a verb only when unavoidable: `POST /api/invoices/:invoiceId/reviews/:reviewId/approval`.
 - Nest resources under their owner when the owner is always known:
-  `/api/tournaments/:tournamentId/team-entries`.
+  `/api/projects/:projectId/tasks`.
 - IDs in paths are validated (Mongo `ObjectId`) before reaching the service.
 
 ## Methods and status codes
@@ -49,7 +49,7 @@ Errors follow [error-handling.md](error-handling.md): `400` validation, `401` no
   `PartialType(..., { skipNullProperties: false })`, so `null` is rejected. Strings use `@Trim()`.
 - A `PATCH` that changes no field answers `400` with the constraint `atLeastOneField`; an empty optional
   string removes the field. The controller maps the DTO to a plain input interface for the service.
-- Output is a response DTO, never a raw Mongoose document. Internal fields (`passwordHash`, encrypted CURP,
+- Output is a response DTO, never a raw Mongoose document. Internal fields (`passwordHash`, encrypted national IDs,
   `__v`) are never returned.
 - JSON in `camelCase`. Dates as ISO 8601 strings in UTC. Money is out of scope.
 - Lists are paginated with `?page` (maximum 1000, `MAX_PAGE`, so one request skips under 100 000 documents) and
@@ -65,8 +65,8 @@ typecheck on both sides ([ADR 0008](../decisions/0008-contracts-package.md)).
   `CreateExampleRequest`); a DTO that drifts from the contract fails typecheck.
 - Constant objects that must match a contract use `satisfies` (for example the `details` of the health
   `503` against `HealthDownDetails`).
-- Import from the entry points only: `@baseball-tournaments/contracts/core` or
-  `@baseball-tournaments/contracts/baseball`. There is no root entry, and generic code only uses `/core`.
+- Import from the entry points only: `@app/contracts/core` or
+  `@app/contracts/domain`. There is no root entry, and generic code only uses `/core`.
 
 ## Documentation
 

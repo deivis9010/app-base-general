@@ -17,7 +17,7 @@ Read `docs/standards/security-owasp.md`, then the changed files. For each catego
 
 - Each new endpoint has the session guard, the role check and the organization membership check.
 - A resource from another organization returns `404`, not `403` and not the data.
-- Manager actions are limited to their `scope` (their team). The default is deny.
+- Actions of a scoped membership are limited to its `scope` (one resource). The default is deny.
 
 **A02 Security Misconfiguration**
 
@@ -31,7 +31,7 @@ Read `docs/standards/security-owasp.md`, then the changed files. For each catego
 
 **A04 Cryptographic Failures**
 
-- Passwords use argon2id; tokens are random and stored hashed; CURP is encrypted (AES-GCM) and looked up by HMAC.
+- Passwords use argon2id; tokens are random and stored hashed; sensitive personal data such as national IDs is encrypted (AES-GCM) and looked up by HMAC.
 - No keys, secrets or salts in code.
 
 **A05 Injection**
@@ -43,7 +43,7 @@ Read `docs/standards/security-owasp.md`, then the changed files. For each catego
 **A06 Insecure Design**
 
 - Business rules are enforced in the service and, where possible, by unique indexes, not only in the UI.
-- Capture and approval stay separate (scorer captures, board approves).
+- Capture and approval stay separate (capture and approval by different roles).
 
 **A07 Authentication Failures**
 
@@ -52,12 +52,12 @@ Read `docs/standards/security-owasp.md`, then the changed files. For each catego
 
 **A08 Software or Data Integrity Failures**
 
-- Changes to game data create a new version and an audit log entry; nothing is overwritten silently.
+- Changes to important data create a new version and an audit log entry; nothing is overwritten silently.
 
 **A09 Security Logging and Alerting Failures**
 
 - Sensitive actions write to the audit log (who, what, when, on what).
-- No password, token, cookie or CURP appears in logs, errors or test snapshots.
+- No password, token, cookie or national ID appears in logs, errors or test snapshots.
 
 **A10 Mishandling of Exceptional Conditions**
 

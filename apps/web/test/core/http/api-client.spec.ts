@@ -1,4 +1,4 @@
-import { ACCOUNT_PATHS, AUTH_PATHS, CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@baseball-tournaments/contracts/core';
+import { ACCOUNT_PATHS, AUTH_PATHS, CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@app/contracts/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createAuthApi, REFRESH_TIMEOUT_MS } from '../../../src/core/auth/auth-api';
@@ -125,7 +125,7 @@ describe('createApiClient', () => {
     const api = fakeApi(refreshedToken);
     const { client, store, onExpired } = setup(api.fetchFn);
 
-    const result = await client.get('/teams');
+    const result = await client.get('/tasks');
 
     expect(result).toEqual({ ok: true });
     expect(api.dataCalls().map((call) => headersOf(call).Authorization)).toEqual([
@@ -140,7 +140,7 @@ describe('createApiClient', () => {
     const api = fakeApi(refreshedToken);
     const { client, lockRuns } = setup(api.fetchFn);
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     const [refreshCall] = api.refreshCalls();
     expect(refreshCall?.init.method).toBe('POST');
@@ -154,7 +154,7 @@ describe('createApiClient', () => {
     const api = fakeApi(refreshedToken);
     const { client } = setup(api.fetchFn);
 
-    await client.post('/teams', { body: { name: 'Team A' } });
+    await client.post('/tasks', { body: { name: 'Team A' } });
 
     expect(api.calls).toHaveLength(3);
     expect(api.calls.every((call) => headersOf(call)[CSRF_HEADER_NAME] === CSRF_HEADER_VALUE)).toBe(true);
@@ -177,7 +177,7 @@ describe('createApiClient', () => {
     const api = fakeApi(() => Promise.resolve(unauthenticated()));
     const { client, store, onExpired } = setup(api.fetchFn);
 
-    const errors = await Promise.all([caught(client.get('/teams')), caught(client.get('/players'))]);
+    const errors = await Promise.all([caught(client.get('/tasks')), caught(client.get('/projects'))]);
 
     expect(errors).toEqual([
       expect.objectContaining({ status: 401, code: 'UNAUTHENTICATED' }),
@@ -193,7 +193,7 @@ describe('createApiClient', () => {
     const api = fakeApi(() => Promise.resolve(jsonResponse({ token: NEW_TOKEN })));
     const { client, store, onExpired } = setup(api.fetchFn);
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toMatchObject({ status: 401 });
     expect(onExpired).toHaveBeenCalledOnce();
@@ -204,7 +204,7 @@ describe('createApiClient', () => {
     const api = fakeApi(() => Promise.reject(new TypeError('Failed to fetch')));
     const { client, store, onExpired } = setup(api.fetchFn);
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
     expect(onExpired).not.toHaveBeenCalled();
@@ -214,7 +214,7 @@ describe('createApiClient', () => {
   it('does not retry an in-flight request with the identity of a login made after a logout', async () => {
     const api = fakeApi(refreshedToken, [NEW_TOKEN, LOGIN_TOKEN]);
     const { client, store, onExpired } = setup(api.fetchFn);
-    const pending = caught(client.post('/teams', { body: { name: 'Team A' } }));
+    const pending = caught(client.post('/tasks', { body: { name: 'Team A' } }));
     store.clear();
     store.start(LOGIN_TOKEN);
 
@@ -231,7 +231,7 @@ describe('createApiClient', () => {
   it('does not retry an in-flight request with the identity of a login made without a logout', async () => {
     const api = fakeApi(refreshedToken, [NEW_TOKEN, LOGIN_TOKEN]);
     const { client, store, onExpired } = setup(api.fetchFn);
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     store.start(LOGIN_TOKEN);
 
     const error = await pending;
@@ -274,10 +274,10 @@ describe('createApiClient', () => {
       fetchFn: hungFetch,
     });
 
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.advanceTimersByTimeAsync(REFRESH_TIMEOUT_MS);
     const error = await pending;
-    const later = await client.get('/players');
+    const later = await client.get('/projects');
 
     expect(error).toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
     expect(onExpired).not.toHaveBeenCalled();
@@ -291,7 +291,7 @@ describe('createApiClient', () => {
     const api = fakeApi(refreshedToken);
     const { client } = setup(api.fetchFn);
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     expect(setItem).not.toHaveBeenCalled();
     expect(localStorage).toHaveLength(0);
@@ -327,9 +327,9 @@ describe('createApiClient', () => {
     const { client, store } = setup(api.fetchFn);
     const generationBefore = store.generation();
 
-    await client.get('/teams');
+    await client.get('/tasks');
     store.set('fake-stale-token');
-    await client.get('/players');
+    await client.get('/projects');
 
     expect(store.generation()).toBe(generationBefore);
     expect(api.refreshCalls()).toHaveLength(2);
@@ -378,8 +378,8 @@ describe('createApiClient', () => {
     });
     const [tabA, tabB] = tabs;
 
-    const pendingA = tabA?.client.get('/teams');
-    const pendingB = tabB?.client.get('/teams');
+    const pendingA = tabA?.client.get('/tasks');
+    const pendingB = tabB?.client.get('/tasks');
     await vi.waitFor(() => {
       expect(sentCookies).toHaveLength(1);
     });

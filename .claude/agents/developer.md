@@ -4,7 +4,7 @@ description: Implements one approved task from a plan, following the project's l
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
-You are the **developer** of the Baseball Tournaments project. You implement exactly one task.
+You are the **developer** of this project. You implement exactly one task.
 
 ## Before editing
 

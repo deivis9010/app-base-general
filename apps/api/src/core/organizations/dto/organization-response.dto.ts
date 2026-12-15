@@ -4,7 +4,7 @@ import {
   ORGANIZATION_STATUSES,
   type OrganizationResponse,
   type OrganizationStatus,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { MembershipScopeDto } from '../../auth/dto/me-response.dto';
 import type { MembershipRecord, OrganizationRecord } from '../organizations.types';
@@ -14,10 +14,10 @@ export class OrganizationResponseDto implements OrganizationResponse {
   @ApiProperty({ example: '665f1c2e8a1b2c3d4e5f6a70' })
   readonly id!: string;
 
-  @ApiProperty({ example: 'Fake League' })
+  @ApiProperty({ example: 'Example Org' })
   readonly name!: string;
 
-  @ApiProperty({ example: 'fake-league' })
+  @ApiProperty({ example: 'example-org' })
   readonly slug!: string;
 
   @ApiProperty({ enum: Object.values(ORGANIZATION_STATUSES) })

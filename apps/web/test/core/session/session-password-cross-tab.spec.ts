@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 import { describe, expect, it } from 'vitest';
 
 import { ApiError } from '../../../src/core/http/api-error';

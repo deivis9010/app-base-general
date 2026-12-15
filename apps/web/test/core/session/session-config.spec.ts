@@ -1,4 +1,4 @@
-import { AUTH_PATHS } from '@baseball-tournaments/contracts/core';
+import { AUTH_PATHS } from '@app/contracts/core';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { AuthApi } from '../../../src/core/auth/auth-api';

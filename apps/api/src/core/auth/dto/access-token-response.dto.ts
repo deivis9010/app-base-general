@@ -1,4 +1,4 @@
-import type { AccessTokenResponse } from '@baseball-tournaments/contracts/core';
+import type { AccessTokenResponse } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 import type { SignedAccessToken } from '../auth.types';
 

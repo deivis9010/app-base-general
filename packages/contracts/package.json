@@ -1,5 +1,5 @@
 {
-  "name": "@baseball-tournaments/contracts",
+  "name": "@app/contracts",
   "version": "0.0.0",
   "private": true,
   "description": "Types and constants shared by the api and the web app.",
@@ -9,9 +9,9 @@
       "types": "./dist/core/index.d.ts",
       "default": "./dist/core/index.js"
     },
-    "./baseball": {
-      "types": "./dist/baseball/index.d.ts",
-      "default": "./dist/baseball/index.js"
+    "./domain": {
+      "types": "./dist/domain/index.d.ts",
+      "default": "./dist/domain/index.js"
     }
   },
   "files": [

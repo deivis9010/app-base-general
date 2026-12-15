@@ -12,7 +12,7 @@ import { Membership } from '../../src/core/organizations/schemas/membership.sche
 import { Organization } from '../../src/core/organizations/schemas/organization.schema';
 import { User } from '../../src/core/users/schemas/user.schema';
 
-/** Fake roles: the core commands must work without knowing the league's roles. */
+/** Fake roles: the core commands must work without knowing the domain's roles. */
 export const FAKE_CLI_ROLES = { roles: ['roleA', 'roleB'], adminRoles: ['roleA'] };
 
 /** What a command printed, line by line, plus everything written to the real stdout and stderr meanwhile. */

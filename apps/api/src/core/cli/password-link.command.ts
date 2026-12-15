@@ -2,8 +2,7 @@ import { type CommandOutput, describeError, EXIT_CODES, type ExitCode } from './
 import { preflight } from './command-preflight';
 import type { PasswordLinkService } from './password-link.service';
 
-export const PASSWORD_LINK_USAGE =
-  'Usage: npm run password-link -w @baseball-tournaments/api -- --email <email> [--allow-production]';
+export const PASSWORD_LINK_USAGE = 'Usage: npm run password-link -w @app/api -- --email <email> [--allow-production]';
 
 /** Printed for a missing, unknown or inactive account alike, so the output does not tell them apart. */
 export const NO_ACTIVE_ACCOUNT_MESSAGE = 'No password link made: there is no active account with that email.';

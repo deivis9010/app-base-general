@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report vulnerabilities **privately** through GitHub private vulnerability reporting:
-[open a private report](https://github.com/deivis9010/baseball-tournaments/security/advisories/new)
+[open a private report](https://github.com/deivis9010/app-base-general/security/advisories/new)
 (or the **Security** tab, then **Report a vulnerability**).
 
 Never report a vulnerability in a public issue, pull request or discussion. If you opened one by

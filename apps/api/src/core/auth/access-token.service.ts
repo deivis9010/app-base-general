@@ -1,4 +1,4 @@
-import { ERROR_CODES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { type JWTPayload, jwtVerify, SignJWT } from 'jose';
 import { AppError } from '../../common/errors/app-error';

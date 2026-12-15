@@ -18,14 +18,14 @@ describe('app routes', () => {
   });
 
   it.each([
-    { locale: 'es', description: /el calendario, los resultados, las posiciones/ },
-    { locale: 'en', description: /the schedule, results, standings and stats/ },
+    { locale: 'es', description: /aparecerá el contenido público de tu proyecto/ },
+    { locale: 'en', description: /public content of your project will show up/ },
   ] as const)('renders the home page in $locale', ({ locale, description }) => {
     renderAppRoute('/', locale);
 
     const main = screen.getByRole('main');
 
-    expect(within(main).getByRole('heading', { level: 1, name: 'Pokbol' })).toBeInTheDocument();
+    expect(within(main).getByRole('heading', { level: 1, name: 'My App' })).toBeInTheDocument();
     expect(within(main).getByText(description)).toBeInTheDocument();
   });
 
@@ -80,7 +80,7 @@ describe('app routes', () => {
 
     const title = document.title;
 
-    expect(title).toBe('Inicio — Pokbol');
+    expect(title).toBe('Inicio — My App');
   });
 
   it('sets the tab title of the not found page', () => {
@@ -88,7 +88,7 @@ describe('app routes', () => {
 
     const title = document.title;
 
-    expect(title).toBe('Página no encontrada — Pokbol');
+    expect(title).toBe('Página no encontrada — My App');
   });
 
   it('sets the tab title of the administration home', async () => {
@@ -96,7 +96,7 @@ describe('app routes', () => {
 
     await screen.findByRole('heading', { level: 1, name: 'Administration' });
 
-    expect(document.title).toBe('Administration — Pokbol');
+    expect(document.title).toBe('Administration — My App');
   });
 
   it('translates the tab title when the language changes', async () => {
@@ -105,7 +105,7 @@ describe('app routes', () => {
 
     await user.selectOptions(screen.getByRole('combobox', { name: 'Idioma' }), 'en');
 
-    expect(document.title).toBe('Home — Pokbol');
+    expect(document.title).toBe('Home — My App');
   });
 
   it('does not move the focus on the first load', () => {

@@ -1,6 +1,6 @@
 <!--
-Title: Conventional Commits, for example `feat(api): add team rosters`.
-Do not include real personal data (names, phones, CURP, photos of score sheets) in the description,
+Title: Conventional Commits, for example `feat(api): add project tasks`.
+Do not include real personal data (names, phones, national IDs, photos of documents) in the description,
 screenshots or test data. Report security vulnerabilities privately, see SECURITY.md.
 -->
 

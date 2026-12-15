@@ -1,5 +1,5 @@
-import type { MeResponse, Membership, MembershipScope, PlatformRole } from '@baseball-tournaments/contracts/core';
-import { PLATFORM_ROLES } from '@baseball-tournaments/contracts/core';
+import type { MeResponse, Membership, MembershipScope, PlatformRole } from '@app/contracts/core';
+import { PLATFORM_ROLES } from '@app/contracts/core';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import type { UserRecord } from '../../users/users.types';
 

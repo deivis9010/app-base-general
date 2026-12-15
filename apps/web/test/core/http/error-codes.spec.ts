@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorCode } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type ErrorCode } from '@app/contracts/core';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import {
@@ -54,7 +54,7 @@ describe('isKnownErrorCode', () => {
   });
 
   it('rejects a code the web does not know', () => {
-    const result = isKnownErrorCode('ROSTER_DEADLINE_PASSED');
+    const result = isKnownErrorCode('INVOICE_ALREADY_PAID');
 
     expect(result).toBe(false);
   });

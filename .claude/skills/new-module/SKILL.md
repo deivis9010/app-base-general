@@ -1,6 +1,6 @@
 ---
 name: new-module
-description: Scaffolds a layered NestJS module (controller, service, repository, schema, DTOs, tests) and, when asked, its web feature folder, following the project's layers and naming. Use when adding a new resource such as teams or venues.
+description: Scaffolds a layered NestJS module (controller, service, repository, schema, DTOs, tests) and, when asked, its web feature folder, following the project's layers and naming. Use when adding a new resource such as projects or invoices.
 argument-hint: <resource name in English, plural> [generic|domain]
 ---
 
@@ -10,7 +10,7 @@ Arguments: $ARGUMENTS
 
 ## 1. Decide where it lives
 
-- **Domain** (baseball: leagues, teams, games…): `apps/api/src/modules/<name>/` and `apps/web/src/features/<name>/`.
+- **Domain** (the project's own resources, see `docs/domain/`): `apps/api/src/modules/<name>/` and `apps/web/src/features/<name>/`.
 - **Generic** (users, organizations…): `apps/api/src/core/<name>/` and `apps/web/src/core/<name>/`.
 
 If the argument does not say, infer it from `docs/glossary.md` and confirm with the user.
@@ -19,19 +19,19 @@ Check the code name in the glossary; if the term is missing, propose one and add
 ## 2. API files
 
 Copy the structure of the reference module `apps/api/src/core/example/` (from H2). For a resource
-`teams` with entity `Team`:
+`projects` with entity `Project`:
 
 ```
-teams/
-├── teams.module.ts
-├── teams.controller.ts        # HTTP only: guards, DTO validation, delegate to the service
-├── teams.service.ts           # business rules, throws AppError with codes
-├── teams.repository.ts        # Mongoose queries only
-├── schemas/team.schema.ts     # document shape and indexes
+projects/
+├── projects.module.ts
+├── projects.controller.ts        # HTTP only: guards, DTO validation, delegate to the service
+├── projects.service.ts           # business rules, throws AppError with codes
+├── projects.repository.ts        # Mongoose queries only
+├── schemas/project.schema.ts     # document shape and indexes
 └── dto/
-    ├── create-team.dto.ts
-    ├── update-team.dto.ts
-    └── team-response.dto.ts
+    ├── create-project.dto.ts
+    ├── update-project.dto.ts
+    └── project-response.dto.ts
 ```
 
 Access (deny by default, required):
@@ -47,8 +47,8 @@ Access (deny by default, required):
   `{ _id, organizationId }` / `{ organizationId }`. A resource of another organization is the same 404
   as a missing one. Writes take the actor from `@CurrentUser()` for the audit log.
 
-Tests in `apps/api/test/`: `unit/teams/teams.service.spec.ts`,
-`integration/teams/teams.repository.spec.ts`, `e2e/teams.e2e-spec.ts`, and a builder in `builders/`.
+Tests in `apps/api/test/`: `unit/projects/projects.service.spec.ts`,
+`integration/projects/projects.repository.spec.ts`, `e2e/projects.e2e-spec.ts`, and a builder in `builders/`.
 The e2e tests cover success, validation, `401`, `403` (wrong role and an organization the user does
 not belong to) and another organization's resource through the user's own organization route (`404`),
 like `test/e2e/example.e2e-spec.ts`.
@@ -56,11 +56,11 @@ like `test/e2e/example.e2e-spec.ts`.
 Register the module in `app.module.ts`.
 
 Shared shapes and codes go to `packages/contracts` (see `.claude/rules/contracts.md`), in `src/core` for
-a generic module or `src/baseball` for a domain one, exported through that side's `index.ts`:
+a generic module or `src/domain` for a domain one, exported through that side's `index.ts`:
 
-- The request and response shapes as interfaces (`CreateTeamRequest`, `TeamResponse`…). The DTOs
-  `implements` them (`class CreateTeamDto implements CreateTeamRequest`), like `core/example`.
-- The module's error codes as an `UPPER_SNAKE_CASE` group (`TEAM_ERROR_CODES`), like
+- The request and response shapes as interfaces (`CreateProjectRequest`, `ProjectResponse`…). The DTOs
+  `implements` them (`class CreateProjectDto implements CreateProjectRequest`), like `core/example`.
+- The module's error codes as an `UPPER_SNAKE_CASE` group (`PROJECT_ERROR_CODES`), like
   `EXAMPLE_ERROR_CODES`. Every new code gets an `errors.<CODE>` text in the web's `es` and `en` files,
   or the web typecheck fails. Domain codes cannot reach `AppError` yet: see the open question in
   ADR 0008 and ask the user before choosing a way.

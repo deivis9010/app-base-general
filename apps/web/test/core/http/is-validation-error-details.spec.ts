@@ -1,4 +1,4 @@
-import { MAX_FIELD_ERRORS, type ErrorDetails, type ValidationErrorDetails } from '@baseball-tournaments/contracts/core';
+import { MAX_FIELD_ERRORS, type ErrorDetails, type ValidationErrorDetails } from '@app/contracts/core';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { isValidationErrorDetails } from '../../../src/core/http/is-validation-error-details';

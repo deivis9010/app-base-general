@@ -1,4 +1,4 @@
-import { type PlatformRole, USER_STATUSES, type UserStatus } from '@baseball-tournaments/contracts/core';
+import { type PlatformRole, USER_STATUSES, type UserStatus } from '@app/contracts/core';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import mongoose, { type ClientSession, type Model, type PipelineStage, type UpdateQuery } from 'mongoose';

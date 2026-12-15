@@ -128,7 +128,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([OLD_TOKEN]);
     const { client } = setup(api.fetchFn, () => Promise.resolve(null));
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     expect(authorizationOf(api.calls[0])).toBe(`Bearer ${OLD_TOKEN}`);
   });
@@ -142,7 +142,7 @@ describe('createHttpClient with a session', () => {
     const { client, store } = setup(fetchFn, () => Promise.resolve(null));
     store.clear();
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     expect(api.calls[0]?.init.headers).not.toHaveProperty('Authorization');
   });
@@ -155,7 +155,7 @@ describe('createHttpClient with a session', () => {
     };
     const client = createHttpClient({ baseUrl: '/api', fetchFn });
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     expect(api.calls[0]?.init.headers).not.toHaveProperty('Authorization');
   });
@@ -165,7 +165,7 @@ describe('createHttpClient with a session', () => {
     const { client } = setup(api.fetchFn, () => Promise.resolve(null));
     const options = { query: {}, headers: { Authorization: 'Bearer forged-token' } };
 
-    await client.get('/teams', options);
+    await client.get('/tasks', options);
 
     expect(authorizationOf(api.calls[0])).toBe(`Bearer ${OLD_TOKEN}`);
   });
@@ -174,7 +174,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, store, refresh } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const result = await client.get('/teams');
+    const result = await client.get('/tasks');
 
     expect(result).toEqual({ ok: true });
     expect(refresh).toHaveBeenCalledOnce();
@@ -186,7 +186,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, refresh } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const results = await Promise.all([client.get('/teams'), client.get('/players')]);
+    const results = await Promise.all([client.get('/tasks'), client.get('/projects')]);
 
     expect(results).toEqual([{ ok: true }, { ok: true }]);
     expect(refresh).toHaveBeenCalledOnce();
@@ -197,7 +197,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, store, refresh } = setup(api.fetchFn, () => Promise.resolve(null));
     // The 401 arrives after another request already stored a new token.
-    const pending = client.get('/teams');
+    const pending = client.get('/tasks');
     store.set(NEW_TOKEN);
 
     const result = await pending;
@@ -210,7 +210,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([]);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(refresh).toHaveBeenCalledOnce();
     expect(api.calls).toHaveLength(2);
@@ -229,7 +229,7 @@ describe('createHttpClient with a session', () => {
     const fetchFn: typeof fetch = () => Promise.resolve(responses[index++] ?? unauthenticated());
     const { client } = setup(fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(index).toBe(2);
     expect(error).toMatchObject({ status: 401, code: 'UNAUTHENTICATED', requestId: 'req-original' });
@@ -239,7 +239,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([]);
     const { client, store, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(null));
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(store.get()).toBeNull();
     expect(onSessionExpired).toHaveBeenCalledOnce();
@@ -253,7 +253,7 @@ describe('createHttpClient with a session', () => {
       Promise.reject(new Error(`refresh failed for ${OLD_TOKEN}`)),
     );
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(store.get()).toBeNull();
     expect(onSessionExpired).toHaveBeenCalledOnce();
@@ -272,7 +272,7 @@ describe('createHttpClient with a session', () => {
       session: { tokenStore: store, refreshSession: () => Promise.reject(new Error('down')), onSessionExpired },
     });
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(onSessionExpired).toHaveBeenCalledOnce();
     expect(error).toMatchObject({ status: 401 });
@@ -295,7 +295,7 @@ describe('createHttpClient with a session', () => {
       },
     });
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(onSessionExpired).toHaveBeenCalledOnce();
     expect(store.isExpired()).toBe(true);
@@ -313,7 +313,7 @@ describe('createHttpClient with a session', () => {
       session: { tokenStore: store, refreshSession },
     });
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     expect(refreshSession).toHaveBeenCalledWith(store.generation());
   });
@@ -326,7 +326,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([]);
     const { client, store, onSessionExpired } = setup(api.fetchFn, () => Promise.reject(failure));
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toBe(failure);
     expect(onSessionExpired).not.toHaveBeenCalled();
@@ -343,7 +343,7 @@ describe('createHttpClient with a session', () => {
         Promise.reject(new DOMException('cut', name)),
       );
 
-      const error = await caught(client.get('/teams'));
+      const error = await caught(client.get('/tasks'));
 
       expect(error).toBeInstanceOf(ApiError);
       expect(error).toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
@@ -357,7 +357,7 @@ describe('createHttpClient with a session', () => {
     const { client, store, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(null));
     vi.spyOn(store, 'expire').mockReturnValue(false);
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toMatchObject({ status: 401 });
     expect(onSessionExpired).not.toHaveBeenCalled();
@@ -369,7 +369,7 @@ describe('createHttpClient with a session', () => {
       Promise.reject(new ApiError({ status: 403, code: 'FORBIDDEN' })),
     );
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toMatchObject({ status: 401, code: 'UNAUTHENTICATED' });
     expect(onSessionExpired).toHaveBeenCalledOnce();
@@ -381,7 +381,7 @@ describe('createHttpClient with a session', () => {
     const failure = new ApiError({ status: 0, code: 'NETWORK_ERROR' });
     const { client, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.reject(failure));
 
-    const errors = await Promise.all([caught(client.get('/teams')), caught(client.get('/players'))]);
+    const errors = await Promise.all([caught(client.get('/tasks')), caught(client.get('/projects'))]);
 
     expect(errors).toEqual([failure, failure]);
     expect(refresh).toHaveBeenCalledOnce();
@@ -398,7 +398,7 @@ describe('createHttpClient with a session', () => {
           failRefresh = reject;
         }),
     );
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -420,7 +420,7 @@ describe('createHttpClient with a session', () => {
       session: { tokenStore: store, refreshSession: () => Promise.resolve(null) },
     });
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(store.get()).toBeNull();
     expect(error).toMatchObject({ status: 401 });
@@ -446,7 +446,7 @@ describe('createHttpClient with a session', () => {
       Promise.resolve(call++ === 0 ? jsonResponse({ code: 'UNAUTHENTICATED' }, 419) : jsonResponse({ ok: true }));
     const { client, refresh } = setup(fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const result = await client.get('/teams');
+    const result = await client.get('/tasks');
 
     expect(result).toEqual({ ok: true });
     expect(refresh).toHaveBeenCalledOnce();
@@ -456,11 +456,11 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    await client.post('/teams', { body: { name: 'Team A' } });
+    await client.post('/tasks', { body: { name: 'Team A' } });
 
     expect(api.calls.map((call) => call.init.body)).toEqual(['{"name":"Team A"}', '{"name":"Team A"}']);
     expect(api.calls[1]?.init.method).toBe('POST');
-    expect(api.calls[1]?.url).toBe('/api/teams');
+    expect(api.calls[1]?.url).toBe('/api/tasks');
   });
 
   it('retries with the same abort signal', async () => {
@@ -468,7 +468,7 @@ describe('createHttpClient with a session', () => {
     const { client } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
     const controller = new AbortController();
 
-    await client.get('/teams', { signal: controller.signal });
+    await client.get('/tasks', { signal: controller.signal });
 
     expect(api.calls[1]?.init.signal).toBe(controller.signal);
   });
@@ -481,7 +481,7 @@ describe('createHttpClient with a session', () => {
     };
     const { client, refresh, onSessionExpired } = setup(fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const error = await caught(client.get('/teams', { signal: controller.signal }));
+    const error = await caught(client.get('/tasks', { signal: controller.signal }));
 
     expect(refresh).not.toHaveBeenCalled();
     expect(onSessionExpired).not.toHaveBeenCalled();
@@ -496,7 +496,7 @@ describe('createHttpClient with a session', () => {
       return Promise.resolve(NEW_TOKEN);
     });
 
-    const error = await caught(client.get('/teams', { signal: controller.signal }));
+    const error = await caught(client.get('/tasks', { signal: controller.signal }));
 
     expect(api.calls).toHaveLength(1);
     expect(error).toBe(controller.signal.reason);
@@ -509,7 +509,7 @@ describe('createHttpClient with a session', () => {
   ])('does not refresh after %s', async (_label: string, respond: () => Promise<Response>, code: string) => {
     const { client, refresh, onSessionExpired, store } = setup(respond, () => Promise.resolve(NEW_TOKEN));
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toMatchObject({ code });
     expect(refresh).not.toHaveBeenCalled();
@@ -523,7 +523,7 @@ describe('createHttpClient with a session', () => {
       Promise.resolve(call++ === 0 ? unauthenticated() : jsonResponse({ code: 'FORBIDDEN' }, 403));
     const { client, refresh, onSessionExpired, store } = setup(fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const error = await caught(client.get('/teams'));
+    const error = await caught(client.get('/tasks'));
 
     expect(error).toMatchObject({ status: 403, code: 'FORBIDDEN' });
     expect(refresh).toHaveBeenCalledOnce();
@@ -549,9 +549,9 @@ describe('createHttpClient with a session', () => {
   it('sends the refreshed token on a request that starts after the refresh', async () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, refresh } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
-    await client.get('/teams');
+    await client.get('/tasks');
 
-    await client.get('/players');
+    await client.get('/projects');
 
     expect(refresh).toHaveBeenCalledOnce();
     expect(authorizationOf(api.calls[2])).toBe(`Bearer ${NEW_TOKEN}`);
@@ -561,7 +561,7 @@ describe('createHttpClient with a session', () => {
   it('expires once without a second refresh when the token from another request is also rejected', async () => {
     const api = fakeApi([]);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
-    const pending = client.get('/teams');
+    const pending = client.get('/tasks');
     store.set(NEW_TOKEN);
 
     const error = await caught(pending);
@@ -577,7 +577,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([]);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(null));
 
-    const errors = await Promise.all([caught(client.get('/teams')), caught(client.get('/players'))]);
+    const errors = await Promise.all([caught(client.get('/tasks')), caught(client.get('/projects'))]);
 
     expect(refresh).toHaveBeenCalledOnce();
     expect(api.calls).toHaveLength(2);
@@ -603,7 +603,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([]);
     const { client, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    await Promise.all([caught(client.get('/teams')), caught(client.get('/players')), caught(client.get('/games'))]);
+    await Promise.all([caught(client.get('/tasks')), caught(client.get('/projects')), caught(client.get('/invoices'))]);
 
     expect(refresh).toHaveBeenCalledOnce();
     expect(onSessionExpired).toHaveBeenCalledOnce();
@@ -612,9 +612,9 @@ describe('createHttpClient with a session', () => {
   it('throws a 401 without refreshing or notifying again while the session is expired', async () => {
     const api = fakeApi([]);
     const { client, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(null));
-    await caught(client.get('/teams'));
+    await caught(client.get('/tasks'));
 
-    const error = await caught(client.get('/players'));
+    const error = await caught(client.get('/projects'));
 
     expect(refresh).toHaveBeenCalledOnce();
     expect(onSessionExpired).toHaveBeenCalledOnce();
@@ -626,11 +626,11 @@ describe('createHttpClient with a session', () => {
   it('refreshes again after a new session starts on an expired session', async () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(null));
-    await caught(client.get('/teams'));
+    await caught(client.get('/tasks'));
     store.start('fake-login-token');
     refresh.mockImplementation(() => Promise.resolve(NEW_TOKEN));
 
-    const result = await client.get('/players');
+    const result = await client.get('/projects');
 
     expect(result).toEqual({ ok: true });
     expect(refresh).toHaveBeenCalledTimes(2);
@@ -659,7 +659,7 @@ describe('createHttpClient with a session', () => {
       fetchFn,
       () => new Promise<string | null>((resolve) => refreshes.push(resolve)),
     );
-    const first = caught(client.get('/teams'));
+    const first = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refreshes).toHaveLength(1);
     });
@@ -667,7 +667,7 @@ describe('createHttpClient with a session', () => {
     await vi.waitFor(() => {
       expect(call).toBe(2);
     });
-    const second = caught(client.get('/players'));
+    const second = caught(client.get('/projects'));
     await vi.waitFor(() => {
       expect(refreshes).toHaveLength(2);
     });
@@ -693,7 +693,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -711,7 +711,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
     // Logout happens while the request is in flight.
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     store.clear();
 
     const error = await pending;
@@ -726,7 +726,7 @@ describe('createHttpClient with a session', () => {
   it('does not retry with the token of a login that happened after a logout while the request was in flight', async () => {
     const api = fakeApi(['fake-login-token']);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
-    const pending = caught(client.post('/teams', { body: { name: 'Team A' } }));
+    const pending = caught(client.post('/tasks', { body: { name: 'Team A' } }));
     store.clear();
     store.start('fake-login-token');
 
@@ -749,7 +749,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -769,7 +769,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    const result = await client.post('/teams', { body: { name: 'Team A' } });
+    const result = await client.post('/tasks', { body: { name: 'Team A' } });
 
     expect(result).toEqual({ ok: true });
     expect(api.calls.map((call) => call.init.method)).toEqual(['POST', 'POST']);
@@ -790,7 +790,7 @@ describe('createHttpClient with a session', () => {
       return Promise.resolve(unauthenticated());
     };
     const { client, store, onSessionExpired } = setup(fetchFn, () => Promise.resolve(NEW_TOKEN));
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(call).toBe(2);
     });
@@ -809,12 +809,12 @@ describe('createHttpClient with a session', () => {
   it('does not store a token from a refresh that started before a logout and was joined after it', async () => {
     const api = fakeApi([NEW_TOKEN]);
     const pre = sharedRefreshSetup(api.fetchFn);
-    const beforeLogout = caught(pre.client.get('/teams'));
+    const beforeLogout = caught(pre.client.get('/tasks'));
     await vi.waitFor(() => {
       expect(pre.joins()).toBe(1);
     });
     pre.store.clear();
-    const afterLogout = pre.client.get('/players').catch((error: unknown) => error);
+    const afterLogout = pre.client.get('/projects').catch((error: unknown) => error);
     await vi.waitFor(() => {
       expect(pre.joins()).toBe(2);
     });
@@ -830,12 +830,12 @@ describe('createHttpClient with a session', () => {
   it('does not replace a new login with a refresh that started before the logout', async () => {
     const api = fakeApi([NEW_TOKEN, 'fake-login-token']);
     const pre = sharedRefreshSetup(api.fetchFn);
-    const beforeLogout = caught(pre.client.get('/teams'));
+    const beforeLogout = caught(pre.client.get('/tasks'));
     await vi.waitFor(() => {
       expect(pre.joins()).toBe(1);
     });
     pre.store.clear();
-    const afterLogout = pre.client.get('/players').catch((error: unknown) => error);
+    const afterLogout = pre.client.get('/projects').catch((error: unknown) => error);
     await vi.waitFor(() => {
       expect(pre.joins()).toBe(2);
     });
@@ -858,7 +858,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = client.get('/teams').catch((error: unknown) => error);
+    const pending = client.get('/tasks').catch((error: unknown) => error);
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -883,7 +883,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams', { signal: controller.signal }));
+    const pending = caught(client.get('/tasks', { signal: controller.signal }));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -907,7 +907,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -926,7 +926,7 @@ describe('createHttpClient with a session', () => {
   it('does not retry with the token of a login without logout that happens while the request is in flight', async () => {
     const api = fakeApi(['fake-login-token']);
     const { client, store, refresh } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
-    const pending = caught(client.post('/teams', { body: { name: 'Team A' } }));
+    const pending = caught(client.post('/tasks', { body: { name: 'Team A' } }));
     store.start('fake-login-token');
 
     const error = await pending;
@@ -947,7 +947,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -971,7 +971,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = client.get('/teams');
+    const pending = client.get('/tasks');
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -994,7 +994,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -1021,7 +1021,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = caught(client.get('/teams', { signal: controller.signal }));
+    const pending = caught(client.get('/tasks', { signal: controller.signal }));
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -1041,7 +1041,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client, store, refresh } = setup(api.fetchFn, () => Promise.resolve('fake-unused-token'));
     store.clear();
-    const pending = client.get('/teams');
+    const pending = client.get('/tasks');
     store.set(NEW_TOKEN);
 
     const result = await pending;
@@ -1067,7 +1067,7 @@ describe('createHttpClient with a session', () => {
       return Promise.resolve(unauthenticated());
     };
     const { client, store, onSessionExpired } = setup(fetchFn, () => Promise.resolve(NEW_TOKEN));
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     await vi.waitFor(() => {
       expect(call).toBe(2);
     });
@@ -1085,7 +1085,7 @@ describe('createHttpClient with a session', () => {
   it('does not refresh a 401 that arrives after the session expired elsewhere', async () => {
     const api = fakeApi([]);
     const { client, store, refresh, onSessionExpired } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
-    const pending = caught(client.get('/teams'));
+    const pending = caught(client.get('/tasks'));
     store.expire();
 
     const error = await pending;
@@ -1106,7 +1106,7 @@ describe('createHttpClient with a session', () => {
           finishRefresh = resolve;
         }),
     );
-    const pending = [caught(client.get('/teams')), caught(client.get('/players'))];
+    const pending = [caught(client.get('/tasks')), caught(client.get('/projects'))];
     await vi.waitFor(() => {
       expect(refresh).toHaveBeenCalledOnce();
     });
@@ -1125,7 +1125,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    await client.get('/teams', { query: { page: 1 } });
+    await client.get('/tasks', { query: { page: 1 } });
 
     expect(api.calls.some((call) => call.url.includes(OLD_TOKEN) || call.url.includes(NEW_TOKEN))).toBe(false);
     expect(api.calls.every((call) => call.init.credentials === 'include')).toBe(true);
@@ -1136,7 +1136,7 @@ describe('createHttpClient with a session', () => {
     const api = fakeApi([NEW_TOKEN]);
     const { client } = setup(api.fetchFn, () => Promise.resolve(NEW_TOKEN));
 
-    await client.get('/teams');
+    await client.get('/tasks');
 
     expect(setItem).not.toHaveBeenCalled();
   });

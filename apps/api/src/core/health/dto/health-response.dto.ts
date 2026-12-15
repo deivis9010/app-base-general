@@ -1,4 +1,4 @@
-import type { HealthResponse } from '@baseball-tournaments/contracts/core';
+import type { HealthResponse } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 
 /** OpenAPI description of `HealthResponse['checks']`. */

@@ -47,7 +47,7 @@ describe('SignInPage', () => {
 
     await screen.findByLabelText('Email');
 
-    expect(document.title).toBe('Sign in — Pokbol');
+    expect(document.title).toBe('Sign in — My App');
   });
 
   it('announces the session check before showing the form', async () => {
@@ -78,7 +78,7 @@ describe('SignInPage', () => {
     const user = userEvent.setup();
     renderSignIn('/sign-in', createFakeSession().controller);
 
-    await user.type(await screen.findByLabelText('Correo electrónico'), 'scorer@example.test');
+    await user.type(await screen.findByLabelText('Correo electrónico'), 'member@example.test');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
     expect(screen.getByLabelText('Contraseña')).toHaveFocus();
@@ -91,7 +91,7 @@ describe('SignInPage', () => {
     });
     renderSignIn('/sign-in', session.controller);
 
-    await user.type(await screen.findByLabelText('Correo electrónico'), 'scorer@example.test');
+    await user.type(await screen.findByLabelText('Correo electrónico'), 'member@example.test');
     await user.type(screen.getByLabelText('Contraseña'), 'wrong-password');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
@@ -105,7 +105,7 @@ describe('SignInPage', () => {
     const session = createFakeSession({ login: () => new Promise(() => undefined) });
     renderSignIn('/sign-in', session.controller);
 
-    await user.type(await screen.findByLabelText('Correo electrónico'), 'scorer@example.test');
+    await user.type(await screen.findByLabelText('Correo electrónico'), 'member@example.test');
     await user.type(screen.getByLabelText('Contraseña'), 'not-a-real-password');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
@@ -117,11 +117,11 @@ describe('SignInPage', () => {
     const session = createFakeSession({ signInAs: buildMe() });
     renderSignIn('/sign-in', session.controller);
 
-    await user.type(await screen.findByLabelText('Correo electrónico'), '  scorer@example.test ');
+    await user.type(await screen.findByLabelText('Correo electrónico'), '  member@example.test ');
     await user.type(screen.getByLabelText('Contraseña'), 'not-a-real-password');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
-    expect(session.login).toHaveBeenCalledWith({ email: 'scorer@example.test', password: 'not-a-real-password' });
+    expect(session.login).toHaveBeenCalledWith({ email: 'member@example.test', password: 'not-a-real-password' });
   });
 
   it('goes to the safe next path after signing in', async () => {
@@ -131,7 +131,7 @@ describe('SignInPage', () => {
       createFakeSession({ signInAs: buildMe() }).controller,
     );
 
-    await user.type(await screen.findByLabelText('Correo electrónico'), 'scorer@example.test');
+    await user.type(await screen.findByLabelText('Correo electrónico'), 'member@example.test');
     await user.type(screen.getByLabelText('Contraseña'), 'not-a-real-password');
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
@@ -191,7 +191,7 @@ describe('SignInPage', () => {
       login: () => Promise.reject(new ApiError({ status: 401, code: 'INVALID_CREDENTIALS' })),
     });
     renderSignIn('/sign-in', session.controller);
-    await user.type(await screen.findByLabelText('Correo electrónico'), 'scorer@example.test');
+    await user.type(await screen.findByLabelText('Correo electrónico'), 'member@example.test');
     await user.type(screen.getByLabelText('Contraseña'), 'not-a-real-password');
 
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));

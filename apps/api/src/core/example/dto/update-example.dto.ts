@@ -1,4 +1,4 @@
-import type { UpdateExampleRequest } from '@baseball-tournaments/contracts/core';
+import type { UpdateExampleRequest } from '@app/contracts/core';
 import { PartialType } from '@nestjs/swagger';
 import { assertAtLeastOneField } from '../../../common/validation/at-least-one-field';
 import type { UpdateExampleInput } from '../example.types';

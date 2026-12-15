@@ -1,4 +1,4 @@
-import { ORGANIZATION_STATUSES } from '@baseball-tournaments/contracts/core';
+import { ORGANIZATION_STATUSES } from '@app/contracts/core';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { type ClientSession, type Model, Types } from 'mongoose';

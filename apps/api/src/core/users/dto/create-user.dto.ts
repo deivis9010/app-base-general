@@ -1,4 +1,4 @@
-import type { CreateUserRequest } from '@baseball-tournaments/contracts/core';
+import type { CreateUserRequest } from '@app/contracts/core';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEmail, IsString, MaxLength } from 'class-validator';
 import { IsOptionalButNotNull } from '../../../common/validation/is-optional-but-not-null.decorator';
