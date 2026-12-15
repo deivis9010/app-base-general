@@ -13,6 +13,11 @@ Your project adds its own domain in `apps/api/src/modules/`, `apps/web/src/featu
 `packages/contracts/src/domain/`. See [docs/status.md](docs/status.md) for the current state and
 [CLAUDE.md](CLAUDE.md) for the rules agents follow.
 
+**Where it comes from.** The base was built as the first stage (milestones H0 to H7) of a real project
+and then extracted with its domain removed. That is why every choice is already recorded: the
+[ADRs](docs/decisions/) explain why each piece is the way it is, and the milestone names (H2, H6...)
+that appear in them refer to that build-up.
+
 ## Start a project from this base
 
 Follow [docs/guides/new-project-from-base.md](docs/guides/new-project-from-base.md).
@@ -20,6 +25,49 @@ Follow [docs/guides/new-project-from-base.md](docs/guides/new-project-from-base.
 > **Clone, do not use GitHub's "Use this template" button** if you want to merge future fixes of the
 > base into your project. A repository created from a template has no shared history with the base,
 > so `git merge` cannot bring later updates.
+
+## Versions
+
+The base is versioned with [Semantic Versioning](https://semver.org/) tags on `main`; what changed in
+each one is in the [CHANGELOG](CHANGELOG.md).
+
+| Tag           | Meaning                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `vX.Y.Z`      | A release of the base. Start projects from one: `git clone --branch vX.Y.Z ...`                                                     |
+| `base-v1.0.0` | The point where the base was extracted from the first project (history anchor). Not a release: start from `v1.0.0` or later instead |
+
+- **Patch** (`v1.0.1`): fixes and docs; merge it into a project without changes on your side.
+- **Minor** (`v1.1.0`): new features that stay compatible.
+- **Major** (`v2.0.0`): a change that forces projects to adapt (for example renaming the npm scope);
+  the CHANGELOG says what to do.
+
+## Documentation
+
+| Need                                               | Read                                                                                     |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Start a project from this base                     | [new-project-from-base](docs/guides/new-project-from-base.md)                            |
+| How the code is organized                          | [architecture](docs/architecture.md)                                                     |
+| What is done and what is pending                   | [status](docs/status.md)                                                                 |
+| Why each decision was taken                        | [decisions (ADRs)](docs/decisions/)                                                      |
+| Coding, naming, API, errors, tests, security, a11y | [standards](docs/standards/), [definition of done](docs/standards/definition-of-done.md) |
+| Deploy, rotate secrets, roll back                  | [deploy](docs/guides/deploy.md)                                                          |
+| Seed, password link, index sync                    | [admin commands](docs/guides/admin-commands.md)                                          |
+| CI, checks and branch protection                   | [CI and branch protection](docs/guides/ci-and-branch-protection.md)                      |
+| Work with the AI agents and skills                 | [AI workflow](docs/guides/ai-workflow.md)                                                |
+| Your project's domain (rules, data model, screens) | [docs/domain](docs/domain/)                                                              |
+| Terms and their code names                         | [glossary](docs/glossary.md)                                                             |
+
+## Working with AI
+
+The repository is set up for [Claude Code](https://claude.com/claude-code). `CLAUDE.md` holds the
+critical rules and the docs map the agents read; `.claude/` holds the agents, skills, rules by folder
+and hooks (for example, one that blocks reading `.env` files).
+
+The usual cycle is `/iterate <request>`: the **planner** writes small tasks with acceptance criteria
+(read-only), you approve them, the **developer** implements each task and the **tester** verifies it
+against the [definition of done](docs/standards/definition-of-done.md). Smaller entry points:
+`/plan-task`, `/implement`, `/new-module`, `/test`, `/owasp-review`, `/adr`, `/commit`. Details in the
+[AI workflow guide](docs/guides/ai-workflow.md).
 
 ## Requirements
 
