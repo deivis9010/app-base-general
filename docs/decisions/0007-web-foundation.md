@@ -6,7 +6,7 @@
 ## Context
 
 Milestone H3 creates `apps/web`, the generic web base that every later screen (sign in in H6, then the
-baseball features) builds on: configuration, HTTP client, session seam, i18n, layouts, routing, shared
+domain features) builds on: configuration, HTTP client, session seam, i18n, layouts, routing, shared
 UI and the PWA manifest. ADR 0002 already chose React + Vite + react-bootstrap and Vitest; this ADR
 records how the base is built on top of them. The app is used mostly from phones at the field, often
 in sunlight, so accessibility and contrast are part of the base, not a later polish. The repository is
@@ -37,8 +37,8 @@ ends up in the JavaScript sent to the browser.
   `mergeMessages`. The merge is shallow, so its type forbids an app group with the name of a core group;
   a runtime test (`test/i18n/messages.spec.ts`) checks that every core text survives, as a safety net.
   Spanish defines the shape; English is typed against it, so a missing or extra key fails typecheck.
-- The brand **"Pokbol" is not translated**; the tagline is ("Tu liga, al día" / "Your league, up to
-  date").
+- The brand (`app.name`, "My App" in the base) **is not translated**; the tagline is ("Tu proyecto,
+  listo para crecer" / "Your project, ready to grow").
 
 ### Errors
 
@@ -99,7 +99,7 @@ ends up in the JavaScript sent to the browser.
   It never shows the error message or stack.
 - **Focus management:** after a client-side path change, `FocusOnNavigate` moves the focus to the page
   `h1` (or the `main` container), not on the first load and not on a query change. `useDocumentTitle`
-  sets `"<page> — Pokbol"` per route, in the current language.
+  sets `"<page> — <app name>"` per route, in the current language.
 
 ### Layouts and accessibility baseline
 
@@ -132,9 +132,9 @@ ends up in the JavaScript sent to the browser.
   Apple touch icon and an SVG favicon. A test checks the manifest and that its icons exist.
 - **No service worker yet:** the app is installable but has no offline cache. Offline support is added
   when there is data worth caching, with its own decision.
-- **Provisional own icons:** a shield with crossed bats and a ball, drawn for Pokbol. The league's
-  real logo is not committed to this public repository without the league's permission. The sources
-  and how to rasterize them are in `apps/web/assets/icons/README.md`.
+- **Provisional own icons:** a neutral drawing made for the project. A third party's logo is not
+  committed to this public repository without its owner's permission. The sources and how to
+  rasterize them are in `apps/web/assets/icons/README.md`.
 
 ### Data fetching
 
@@ -173,7 +173,7 @@ ends up in the JavaScript sent to the browser.
   the core, and the app could overwrite them silently.
 - **vite-plugin-pwa or Workbox:** generate the manifest and a service worker; a service worker without
   an offline strategy only adds cache bugs (stale builds) for now.
-- **The league's logo as the app icon:** not without permission in a public repository.
+- **A third party's logo as the app icon:** not without permission in a public repository.
 - **Bootstrap from Sass sources:** full theming through variables, but one more build step and
   dependency; the CSS custom properties of 5.3 cover the few overrides needed.
 - **TanStack Query:** caching and request deduplication, but no feature needs them yet, and it would

@@ -1,8 +1,9 @@
 # App icons (sources)
 
-Provisional, own artwork for Pokbol: a shield with two crossed bats and a ball, in navy `#12284c`,
-green `#1e7b45` and gold `#f2b705`. It is not any league's logo. To replace it, overwrite the files
-listed below in `public/` with the same names and sizes; `test/pwa-manifest.spec.ts` checks them.
+Provisional, neutral own artwork: three stacked layers on a rounded square, in navy `#12284c`,
+green `#1e7b45` and gold `#f2b705`. Replace it with the project's own icon: overwrite the sources here
+and the files listed below in `public/` with the same names and sizes; `test/pwa-manifest.spec.ts`
+checks them. Keep `theme_color` and `background_color` of `public/manifest.webmanifest` in line.
 
 | Source              | Output in `public/`                                                 |
 | ------------------- | ------------------------------------------------------------------- |

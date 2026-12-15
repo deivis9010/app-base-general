@@ -1,10 +1,10 @@
-import type { PlatformRole } from '@baseball-tournaments/contracts/core';
+import type { PlatformRole } from '@app/contracts/core';
 
 import type { TranslateFunction, TranslationKey } from '../i18n/types';
 
 /**
  * Gives the translation key of the name of an organization role, or `undefined` when the role is not
- * one the app knows. The app supplies it (for example from its league roles), because organization
+ * one the app knows. The app supplies it (for example from its domain roles), because organization
  * roles belong to the domain and core must not know them.
  */
 export type RoleLabelResolver = (role: string) => TranslationKey | undefined;

@@ -3,7 +3,7 @@
  * users, organizations and memberships, error codes and error shapes, pagination, health and the
  * reference `example` resource.
  * This package ends up in the public web bundle: nothing internal or secret goes here.
- * This entry must never import from `../baseball`.
+ * This entry must never import from `../domain`.
  */
 export {
   ACCOUNT_PATHS,

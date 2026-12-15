@@ -1,4 +1,4 @@
-import { type LoginRequest, PASSWORD_MAX_LENGTH } from '@baseball-tournaments/contracts/core';
+import { type LoginRequest, PASSWORD_MAX_LENGTH } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsString, Length, MaxLength } from 'class-validator';
 import { Trim } from '../../../common/validation/trim.decorator';

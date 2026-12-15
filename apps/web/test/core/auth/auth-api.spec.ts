@@ -1,4 +1,4 @@
-import { AUTH_PATHS, CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@baseball-tournaments/contracts/core';
+import { AUTH_PATHS, CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@app/contracts/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

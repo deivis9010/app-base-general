@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { ERROR_CODES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { type ClientSession, Types } from 'mongoose';
 import { AppError } from '../../common/errors/app-error';

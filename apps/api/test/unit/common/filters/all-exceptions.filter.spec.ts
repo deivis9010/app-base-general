@@ -15,7 +15,7 @@ import {
   UnsupportedMediaTypeException,
 } from '@nestjs/common';
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { ERROR_CODES } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES } from '@app/contracts/core';
 import { HttpAdapterHost } from '@nestjs/core';
 import { ValidationError } from 'class-validator';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';

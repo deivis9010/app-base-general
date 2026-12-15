@@ -1,9 +1,4 @@
-import {
-  PLATFORM_ROLES,
-  type PlatformRole,
-  USER_STATUSES,
-  type UserStatus,
-} from '@baseball-tournaments/contracts/core';
+import { PLATFORM_ROLES, type PlatformRole, USER_STATUSES, type UserStatus } from '@app/contracts/core';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import type { HydratedDocument, Types } from 'mongoose';
 

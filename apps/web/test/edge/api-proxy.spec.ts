@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { COMMON_ERROR_CODES } from '@baseball-tournaments/contracts/core';
+import { COMMON_ERROR_CODES } from '@app/contracts/core';
 import { describe, expect, it } from 'vitest';
 
 import {

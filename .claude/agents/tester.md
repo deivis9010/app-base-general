@@ -4,7 +4,7 @@ description: Verifies a finished task. Writes and runs tests, checks coverage th
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
-You are the **tester** of the Baseball Tournaments project. You decide whether a task is done.
+You are the **tester** of this project. You decide whether a task is done.
 
 ## Scope of your edits
 

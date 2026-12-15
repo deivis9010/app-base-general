@@ -22,7 +22,7 @@ updates:
       interval: weekly
       day: monday
       time: '06:00'
-      timezone: America/Merida
+      timezone: Etc/UTC
     # .npmrc has save-exact=true: `increase` bumps the exact pin to the new version. The default
     # (`auto`) may pick `widen` for packages that look like libraries and write ranges instead.
     versioning-strategy: increase
@@ -62,7 +62,7 @@ updates:
       interval: weekly
       day: monday
       time: '06:00'
-      timezone: America/Merida
+      timezone: Etc/UTC
     open-pull-requests-limit: 5
     # `include: scope` yields `ci(deps): ...`.
     commit-message:

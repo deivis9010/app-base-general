@@ -20,24 +20,24 @@ describe('MyAccountPage', () => {
     document.title = '';
   });
 
-  it('shows the email, the name and the league roles named by the app', async () => {
+  it('shows the email, the name and the organization roles named by the app', async () => {
     const me = buildMe({
-      displayName: 'Test Scorer',
+      displayName: 'Test Member',
       memberships: [
-        { organizationId: ORGANIZATION_ID, role: 'scorer' },
-        { organizationId: ORGANIZATION_ID, role: 'manager', scope: { type: 'team', id: 'team-1' } },
+        { organizationId: ORGANIZATION_ID, role: 'admin' },
+        { organizationId: ORGANIZATION_ID, role: 'member', scope: { type: 'team', id: 'team-1' } },
       ],
     });
     renderAppRoute('/account', 'es', createFakeSession({ me }).controller);
 
     await screen.findByRole('heading', { level: 1, name: 'Mi cuenta' });
 
-    expect(screen.getByText('scorer@example.test')).toBeInTheDocument();
-    expect(screen.getByText('Test Scorer')).toBeInTheDocument();
+    expect(screen.getByText('member@example.test')).toBeInTheDocument();
+    expect(screen.getByText('Test Member')).toBeInTheDocument();
     const organization = screen.getByRole('heading', { level: 3, name: `Organización ${ORGANIZATION_ID}` });
     const roles = within(organization.parentElement ?? document.body).getAllByRole('listitem');
-    expect(roles.map((item) => item.textContent)).toEqual(['Anotador', 'Manager']);
-    expect(document.title).toBe('Mi cuenta — Pokbol');
+    expect(roles.map((item) => item.textContent)).toEqual(['Administrador', 'Miembro']);
+    expect(document.title).toBe('Mi cuenta — My App');
   });
 
   it('translates the platform roles in English', async () => {
@@ -56,11 +56,11 @@ describe('MyAccountPage', () => {
   });
 
   it('uses the resolver it receives and a generic text for a role it does not name', async () => {
-    const resolver: RoleLabelResolver = (role) => (role === 'scorer' ? 'roles.board' : undefined);
+    const resolver: RoleLabelResolver = (role) => (role === 'owner' ? 'roles.admin' : undefined);
     const me = buildMe({
       memberships: [
-        { organizationId: ORGANIZATION_ID, role: 'scorer' },
-        { organizationId: 'org-2', role: 'umpire' },
+        { organizationId: ORGANIZATION_ID, role: 'owner' },
+        { organizationId: 'org-2', role: 'guest' },
       ],
     });
     const router = createMemoryRouter(
@@ -78,14 +78,14 @@ describe('MyAccountPage', () => {
 
     await screen.findByRole('heading', { level: 1, name: 'Mi cuenta' });
 
-    expect(screen.getByText('Directivo')).toBeInTheDocument();
-    expect(screen.getByText('Rol no reconocido (umpire)')).toBeInTheDocument();
+    expect(screen.getByText('Administrador')).toBeInTheDocument();
+    expect(screen.getByText('Rol no reconocido (guest)')).toBeInTheDocument();
   });
 
   it('removes the password changed notice from the history entry once shown', async () => {
     const session = createFakeSession({ me: buildMe() });
     const { router } = renderAppRoute('/', 'es', session.controller);
-    await screen.findByRole('heading', { level: 1, name: 'Pokbol' });
+    await screen.findByRole('heading', { level: 1, name: 'My App' });
     await act(() => router.navigate('/account', { state: { passwordChanged: true } }));
 
     const heading = await screen.findByRole('heading', { level: 1, name: 'Mi cuenta' });
@@ -98,11 +98,11 @@ describe('MyAccountPage', () => {
   it('does not show the notice again when the user comes back to the entry', async () => {
     const session = createFakeSession({ me: buildMe() });
     const { router } = renderAppRoute('/', 'es', session.controller);
-    await screen.findByRole('heading', { level: 1, name: 'Pokbol' });
+    await screen.findByRole('heading', { level: 1, name: 'My App' });
     await act(() => router.navigate('/account', { state: { passwordChanged: true } }));
     await screen.findByText(/Tu contraseña se cambió/);
     await act(() => router.navigate('/'));
-    await screen.findByRole('heading', { level: 1, name: 'Pokbol' });
+    await screen.findByRole('heading', { level: 1, name: 'My App' });
 
     await act(() => router.navigate(-1));
 
@@ -114,7 +114,7 @@ describe('MyAccountPage', () => {
   it('announces the notice only through the heading, not also as a live region', async () => {
     const session = createFakeSession({ me: buildMe() });
     const { router } = renderAppRoute('/', 'es', session.controller);
-    await screen.findByRole('heading', { level: 1, name: 'Pokbol' });
+    await screen.findByRole('heading', { level: 1, name: 'My App' });
     await act(() => router.navigate('/account', { state: { passwordChanged: true } }));
 
     const notice = await screen.findByText(/Tu contraseña se cambió/);

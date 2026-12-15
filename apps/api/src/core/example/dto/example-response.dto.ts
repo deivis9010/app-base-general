@@ -1,4 +1,4 @@
-import type { ExampleResponse } from '@baseball-tournaments/contracts/core';
+import type { ExampleResponse } from '@app/contracts/core';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import type { ExampleRecord } from '../example.types';
 

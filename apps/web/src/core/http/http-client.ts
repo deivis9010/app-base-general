@@ -1,4 +1,4 @@
-import { CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@baseball-tournaments/contracts/core';
+import { CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@app/contracts/core';
 
 import type { AccessTokenStore } from '../session/access-token-store';
 import { ApiError } from './api-error';

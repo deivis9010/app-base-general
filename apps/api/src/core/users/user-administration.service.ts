@@ -1,4 +1,4 @@
-import { ERROR_CODES, PLATFORM_ROLES, USER_STATUSES, type UserStatus } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, PLATFORM_ROLES, USER_STATUSES, type UserStatus } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import type { ClientSession } from 'mongoose';
 import { AppError } from '../../common/errors/app-error';

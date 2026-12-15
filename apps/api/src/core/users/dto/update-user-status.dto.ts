@@ -1,4 +1,4 @@
-import { type UpdateUserStatusRequest, USER_STATUSES, type UserStatus } from '@baseball-tournaments/contracts/core';
+import { type UpdateUserStatusRequest, USER_STATUSES, type UserStatus } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsIn } from 'class-validator';
 

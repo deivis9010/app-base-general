@@ -3,7 +3,7 @@
  * the composition root registers the valid ones (`OrganizationsModule.forRoot`), so the core never
  * knows the domain's roles.
  */
-import type { MembershipScope, OrganizationStatus } from '@baseball-tournaments/contracts/core';
+import type { MembershipScope, OrganizationStatus } from '@app/contracts/core';
 
 /** An organization as the rest of the app sees it: a plain object, `id` as a string, no Mongoose types. */
 export interface OrganizationRecord {

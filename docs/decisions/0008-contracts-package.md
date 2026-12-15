@@ -22,8 +22,8 @@ web, but not for the API:
   into `node_modules`, so relying on it is fragile.
 
 The package also holds both sides of the generic/domain boundary
-([ADR 0004](0004-generic-domain-boundary.md)): `src/core` and `src/baseball`. A single root entry
-would let generic code reach baseball contracts through it. Everything in the package ends up in the
+([ADR 0004](0004-generic-domain-boundary.md)): `src/core` and `src/domain`. A single root entry
+would let generic code reach domain contracts through it. Everything in the package ends up in the
 web bundle, which is public.
 
 ## Decision
@@ -31,11 +31,11 @@ web bundle, which is public.
 - **ESM package compiled to `dist`.** `packages/contracts/package.json` has `"type": "module"`. The
   `build` script cleans `dist` and runs `tsc -p tsconfig.build.json` (`rootDir: src`, `outDir: dist`,
   `declaration`, `declarationMap` and `sourceMap`). `dev` runs the same build with `--watch`.
-- **Two subpath entry points, no root entry.** `exports` lists only `./core` and `./baseball`, each with
+- **Two subpath entry points, no root entry.** `exports` lists only `./core` and `./domain`, each with
   `types` first and then `default`, pointing into `dist`. Every import states its side
-  (`@baseball-tournaments/contracts/core`), and deep imports of internal files fail to resolve.
-  ESLint forbids generic code from importing `/baseball`, and inside the package forbids
-  `src/core` from importing `../baseball`.
+  (`@app/contracts/core`), and deep imports of internal files fail to resolve.
+  ESLint forbids generic code from importing `/domain`, and inside the package forbids
+  `src/core` from importing `../domain`.
 - **How each consumer loads it.**
   - The API is CommonJS (`module: nodenext`) and loads the ESM build with `require(esm)`, enabled
     without a flag on Node 24 (the version in `engines`). `nest build` sees only `.d.ts` files of the package.
@@ -70,12 +70,12 @@ web bundle, which is public.
   This is the point of the package; it is proved with the break drill in the
   [testing standard](../standards/testing.md).
 - Consumers read `dist`, which can be stale in development. Run
-  `npm run dev -w @baseball-tournaments/contracts` next to the API dev server: `nest --watch` does not
+  `npm run dev -w @app/contracts` next to the API dev server: `nest --watch` does not
   rebuild the contracts, while Vite picks up changes in `dist` by itself.
 - The deployment (H7) must build the contracts before the API, as the root `build` script does.
 - Everything in the package reaches the public web bundle, so nothing internal or secret goes in it.
 - The generic/domain boundary holds inside the package as well as between packages.
 - **Open question:** `AppError` is generic and types its code as the core `ErrorCode`, so it cannot
-  accept baseball codes without importing `contracts/baseball`. One option is a code registry
+  accept domain codes without importing `contracts/domain`. One option is a code registry
   interface in core that the domain augments. Not decided; it is settled with the first domain module
   that throws its own codes ([status](../status.md)).

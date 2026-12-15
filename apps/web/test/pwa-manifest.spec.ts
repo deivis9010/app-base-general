@@ -108,8 +108,8 @@ describe('web app manifest', () => {
     const manifest = readManifest();
 
     expect(manifest).toMatchObject({
-      name: 'Pokbol',
-      short_name: 'Pokbol',
+      name: 'My App',
+      short_name: 'My App',
       lang: 'es',
       start_url: '/',
       scope: '/',

@@ -1,5 +1,5 @@
 import { expect } from '@jest/globals';
-import { CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@baseball-tournaments/contracts/core';
+import { CSRF_HEADER_NAME, CSRF_HEADER_VALUE } from '@app/contracts/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { parseSetCookie, type SetCookie } from 'cookie';
 import request, { type Response } from 'supertest';

@@ -5,7 +5,7 @@ import { safeRedirectPath } from '../../../src/core/session/safe-redirect';
 const FALLBACK = '/admin';
 
 describe('safeRedirectPath', () => {
-  it.each(['/admin', '/admin/teams?page=2', '/account/password', '/admin#games', '/a%20b'])(
+  it.each(['/admin', '/admin/tasks?page=2', '/account/password', '/admin#invoices', '/a%20b'])(
     'keeps the internal path %s',
     (path) => {
       const result = safeRedirectPath(path, FALLBACK);

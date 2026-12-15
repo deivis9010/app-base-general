@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ExampleResponse, type PaginatedResponse } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type ExampleResponse, type PaginatedResponse } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { DuplicateKeyError } from '../../common/database/duplicate-key-error';
 import type { PageRequest } from '../../common/database/page';

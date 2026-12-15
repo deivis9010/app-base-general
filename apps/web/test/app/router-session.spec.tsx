@@ -16,7 +16,7 @@ function currentAddress(router: Router): string {
 
 async function signInWithForm(): Promise<void> {
   const user = userEvent.setup();
-  await user.type(await screen.findByLabelText('Correo electrónico'), 'scorer@example.test');
+  await user.type(await screen.findByLabelText('Correo electrónico'), 'member@example.test');
   await user.type(screen.getByLabelText('Contraseña'), 'not-a-real-password');
   await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 }

@@ -14,15 +14,15 @@ describe('useDocumentTitle', () => {
   });
 
   it('puts the page title before the app name', () => {
-    render(<TitledPage title="Standings" />);
+    render(<TitledPage title="Reports" />);
 
     const title = document.title;
 
-    expect(title).toBe('Standings — Brand');
+    expect(title).toBe('Reports — Brand');
   });
 
   it('updates the title when the page title changes', () => {
-    const { rerender } = render(<TitledPage title="Standings" />);
+    const { rerender } = render(<TitledPage title="Reports" />);
 
     rerender(<TitledPage title="Posiciones" />);
 

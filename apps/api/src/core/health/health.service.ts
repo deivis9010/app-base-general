@@ -1,4 +1,4 @@
-import { ERROR_CODES, type HealthDownDetails, type HealthResponse } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type HealthDownDetails, type HealthResponse } from '@app/contracts/core';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { AppError } from '../../common/errors/app-error';

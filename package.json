@@ -1,8 +1,8 @@
 {
-  "name": "baseball-tournaments",
+  "name": "app-base-general",
   "version": "0.0.0",
   "private": true,
-  "description": "Web app to manage amateur baseball tournaments.",
+  "description": "Reusable full-stack base: NestJS API, React web app and shared contracts.",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -16,11 +16,11 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build:contracts": "npm run build -w @baseball-tournaments/contracts",
+    "build:contracts": "npm run build -w @app/contracts",
     "typecheck": "npm run build:contracts && npm run typecheck --workspaces --if-present",
     "check": "npm run typecheck && npm run lint && npm run format:check",
     "test": "npm run build:contracts && npm run test --workspaces --if-present",
-    "build": "npm run build:contracts && npm run build -w @baseball-tournaments/api && npm run build -w @baseball-tournaments/web",
+    "build": "npm run build:contracts && npm run build -w @app/api && npm run build -w @app/web",
     "prepare": "husky && npm run build:contracts"
   },
   "lint-staged": {

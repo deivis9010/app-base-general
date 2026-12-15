@@ -36,7 +36,7 @@ export type DomainAuditAction = string & { readonly [auditActionBrand]: true };
 /** Every action `AuditLogService.record` accepts. */
 export type AuditAction = CoreAuditAction | DomainAuditAction;
 
-/** Lowercase-led camelCase segments joined by dots, at least two (`game.approved`), at most 64 characters. */
+/** Lowercase-led camelCase segments joined by dots, at least two (`invoice.approved`), at most 64 characters. */
 const ACTION_PATTERN = /^(?=.{3,64}$)[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+$/;
 
 /** First segments owned by the core: a domain action cannot use them (and so cannot inherit `auth.` retention). */
@@ -63,7 +63,7 @@ export function isRecordableAuditAction(action: string): boolean {
 
 /**
  * Declares the actions of a domain module, for example
- * `defineAuditActions({ GAME_APPROVED: 'game.approved' })`. It checks each name at startup (module
+ * `defineAuditActions({ INVOICE_APPROVED: 'invoice.approved' })`. It checks each name at startup (module
  * load) and returns the same object typed as `DomainAuditAction`s.
  *
  * @throws Error when a name is malformed or uses a core namespace (`auth`, `user`, ...).

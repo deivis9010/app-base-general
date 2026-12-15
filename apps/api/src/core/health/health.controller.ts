@@ -1,4 +1,4 @@
-import type { HealthResponse } from '@baseball-tournaments/contracts/core';
+import type { HealthResponse } from '@app/contracts/core';
 import { Controller, Get, Header } from '@nestjs/common';
 import { ApiOkResponse, ApiServiceUnavailableResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';

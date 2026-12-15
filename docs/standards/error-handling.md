@@ -7,7 +7,7 @@ Applies from H2.
 Every error response has the same body:
 
 ```json
-{ "code": "ROSTER_DEADLINE_PASSED", "message": "optional, for developers", "details": {} }
+{ "code": "INVOICE_ALREADY_PAID", "message": "optional, for developers", "details": {} }
 ```
 
 - `code` is stable and `UPPER_SNAKE_CASE`. The web translates it; users never see `message`.
@@ -17,7 +17,7 @@ Every error response has the same body:
   once released. See [ADR 0008](../decisions/0008-contracts-package.md).
 - The body types (`ErrorResponse`, `ErrorDetails`, `ValidationErrorDetails`, `FieldError`) and the
   validation constants (`MAX_FIELD_ERRORS`, `INVALID_FIELD_PLACEHOLDER`) come from the same place; the
-  API and the web import them from `@baseball-tournaments/contracts/core`.
+  API and the web import them from `@app/contracts/core`.
 - A new code needs an `errors.<CODE>` text in the web's `es` and `en` files, or the web typecheck fails
   (the texts are a `satisfies` record over every known code); a test checks it too.
 
@@ -84,14 +84,14 @@ percent-encoding) and for `415`.
 
 ## Validation results versus errors
 
-Game capture distinguishes two levels:
+Data capture (for example a form that saves a report) distinguishes two levels:
 
 - **Warnings** (unusual but possible data) are returned as part of a successful response and only inform.
 - **Errors** (impossible data, broken rules) block the operation and use the error shape.
 
 ## Logging
 
-Log with the structured logger (pino). Never log passwords, tokens, cookies or CURPs.
+Log with the structured logger (pino). Never log passwords, tokens, cookies or sensitive personal data such as national IDs.
 
 - Errors are logged under the `err` key, which goes through `serializeError`
   (`common/logging/error-serializer.ts`). It copies known fields only and drops the message of MongoDB

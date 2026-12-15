@@ -2,23 +2,23 @@
 
 All names are in English. Domain terms use the code name from [glossary.md](../glossary.md).
 
-| Thing                      | Convention                            | Example                                            |
-| -------------------------- | ------------------------------------- | -------------------------------------------------- |
-| Files and folders          | `kebab-case`                          | `team-entry.service.ts`, `audit-log/`              |
-| Nest files                 | `<name>.<kind>.ts`                    | `teams.controller.ts`, `create-team.dto.ts`        |
-| React components           | `PascalCase.tsx`                      | `StandingsTable.tsx`                               |
-| React hooks                | `useCamelCase.ts`                     | `useCurrentUser.ts`                                |
-| Classes, types, interfaces | `PascalCase`, no `I` prefix           | `TeamEntry`, `CreateTeamDto`                       |
-| Variables and functions    | `camelCase`, verbs for functions      | `findActiveRoster()`                               |
-| Booleans                   | `is`, `has`, `can` prefix             | `isApproved`, `canEditRoster`                      |
-| Constants                  | `UPPER_SNAKE_CASE` for true constants | `MAX_ROSTER_SIZE`                                  |
-| Error codes                | `UPPER_SNAKE_CASE`, subject first     | `ROSTER_DEADLINE_PASSED`                           |
-| MongoDB collections        | plural `camelCase`                    | `teamEntries`, `auditLogs`                         |
-| REST routes                | plural `kebab-case` nouns             | `/api/tournaments/:tournamentId/team-entries`      |
-| i18n keys                  | dotted `camelCase` by area            | `standings.title`, `errors.ROSTER_DEADLINE_PASSED` |
-| Test files                 | same name plus `.spec.ts`             | `team-entry.service.spec.ts`                       |
-| Branches                   | `type/short-description`              | `feat/team-entries`, `fix/standings-tiebreak`      |
-| Commits                    | Conventional Commits                  | `feat(api): add team entries`                      |
+| Thing                      | Convention                            | Example                                         |
+| -------------------------- | ------------------------------------- | ----------------------------------------------- |
+| Files and folders          | `kebab-case`                          | `team-entry.service.ts`, `audit-log/`           |
+| Nest files                 | `<name>.<kind>.ts`                    | `teams.controller.ts`, `create-team.dto.ts`     |
+| React components           | `PascalCase.tsx`                      | `ProjectsTable.tsx`                             |
+| React hooks                | `useCamelCase.ts`                     | `useCurrentUser.ts`                             |
+| Classes, types, interfaces | `PascalCase`, no `I` prefix           | `TeamEntry`, `CreateTeamDto`                    |
+| Variables and functions    | `camelCase`, verbs for functions      | `findActiveProjects()`                          |
+| Booleans                   | `is`, `has`, `can` prefix             | `isApproved`, `canEditProject`                  |
+| Constants                  | `UPPER_SNAKE_CASE` for true constants | `MAX_PROJECT_MEMBERS`                           |
+| Error codes                | `UPPER_SNAKE_CASE`, subject first     | `INVOICE_ALREADY_PAID`                          |
+| MongoDB collections        | plural `camelCase`                    | `teamEntries`, `auditLogs`                      |
+| REST routes                | plural `kebab-case` nouns             | `/api/projects/:projectId/tasks`                |
+| i18n keys                  | dotted `camelCase` by area            | `projects.title`, `errors.INVOICE_ALREADY_PAID` |
+| Test files                 | same name plus `.spec.ts`             | `team-entry.service.spec.ts`                    |
+| Branches                   | `type/short-description`              | `feat/project-tasks`, `fix/invoice-totals`      |
+| Commits                    | Conventional Commits                  | `feat(api): add project tasks`                  |
 
-Avoid abbreviations except well-known ones (`id`, `dto`, `url`). Stats use baseball abbreviations only in
-display, not in code: `atBats`, not `ab`.
+Avoid abbreviations except well-known ones (`id`, `dto`, `url`). Domain abbreviations are for display
+only, not for code: `quantity`, not `qty`.

@@ -23,7 +23,7 @@ import { buildMembershipInput, buildOrganizationInput } from '../../builders/org
 import { buildUserInput } from '../../builders/user.builder';
 import { FakeClock } from '../../helpers/fake-clock';
 
-/** Fake roles: the core must work without knowing the league's roles. */
+/** Fake roles: the core must work without knowing the domain's roles. */
 const FAKE_ROLES = { roles: ['roleA', 'roleB'], adminRoles: ['roleA'] } as const;
 const MISSING_ID = new Types.ObjectId().toHexString();
 const USER_CONTEXT: AuditContext = { actor: { type: 'user', id: FAKE_ACTOR_ID }, requestId: 'fake-request-0001' };
@@ -179,12 +179,12 @@ describe('Organizations and memberships (integration)', () => {
   describe('organizations', () => {
     it('creates an active organization with the slug trimmed and lowercase, and audits it', async () => {
       const created = await service.createOrganization(
-        buildOrganizationInput({ name: '  Fake League  ', slug: ' Fake-League-X ' }),
+        buildOrganizationInput({ name: '  Fake Org  ', slug: ' Fake-Org-X ' }),
         USER_CONTEXT,
       );
 
       const entries = await auditLogModel.find().lean().exec();
-      expect(created).toMatchObject({ name: 'Fake League', slug: 'fake-league-x', status: 'active' });
+      expect(created).toMatchObject({ name: 'Fake Org', slug: 'fake-org-x', status: 'active' });
       expect(Object.getPrototypeOf(created)).toBe(Object.prototype);
       expect(entries).toHaveLength(1);
       expect(entries[0]).toMatchObject({
@@ -210,7 +210,7 @@ describe('Organizations and memberships (integration)', () => {
       expect(await auditActions()).toEqual(['organization.created']);
     });
 
-    it.each(['a', 'fake--league', '-fake', 'fake league', 'x'.repeat(61)])(
+    it.each(['a', 'fake--org', '-fake', 'fake org', 'x'.repeat(61)])(
       'rejects the slug %j with a ValidationError',
       async (slug) => {
         const error = await errorOf(service.createOrganization(buildOrganizationInput({ slug }), SYSTEM_CONTEXT));
@@ -277,7 +277,7 @@ describe('Organizations and memberships (integration)', () => {
       expect(entry?.organizationId?.toHexString()).toBe(organizationId);
     });
 
-    it.each(['board', 'roleC', 'ROLEA'])(
+    it.each(['owner', 'roleC', 'ROLEA'])(
       'answers 400 VALIDATION_FAILED on role for the unregistered role %j',
       async (role) => {
         const [organizationId, userId] = await Promise.all([createOrganizationId(), createUserId()]);

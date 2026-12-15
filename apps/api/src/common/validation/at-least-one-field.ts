@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ValidationErrorDetails } from '@baseball-tournaments/contracts/core';
+import { ERROR_CODES, type ValidationErrorDetails } from '@app/contracts/core';
 import { HttpStatus } from '@nestjs/common';
 import { AppError } from '../errors/app-error';
 

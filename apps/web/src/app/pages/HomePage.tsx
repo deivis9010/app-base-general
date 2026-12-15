@@ -4,8 +4,8 @@ import { useTranslation } from '../../core/i18n/use-translation';
 import { useDocumentTitle } from '../../core/routing/use-document-title';
 
 /**
- * Provisional home page: brand and a short description. It is replaced by `features/tournament-home`
- * when the baseball domain starts (after the generic base).
+ * Provisional home page: brand and a short description. Replace it with the project's own home
+ * (usually a page under `features/`) when the domain starts.
  */
 export function HomePage() {
   const { t } = useTranslation();

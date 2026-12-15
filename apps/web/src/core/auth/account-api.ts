@@ -6,7 +6,7 @@ import {
   type Membership,
   PLATFORM_ROLES,
   type PlatformRole,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 
 import { ApiError } from '../http/api-error';
 import { WEB_ERROR_CODES } from '../http/error-codes';

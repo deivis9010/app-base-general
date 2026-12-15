@@ -2,10 +2,10 @@ import type { CreateMembershipInput, CreateOrganizationInput } from '../../src/c
 
 let sequence = 0;
 
-/** Fake input for an organization: `Fake League 1` / `fake-league-1`... Override only what the test needs. */
+/** Fake input for an organization: `Fake Org 1` / `fake-org-1`... Override only what the test needs. */
 export function buildOrganizationInput(overrides: Partial<CreateOrganizationInput> = {}): CreateOrganizationInput {
   sequence += 1;
-  return { name: `Fake League ${String(sequence)}`, slug: `fake-league-${String(sequence)}`, ...overrides };
+  return { name: `Fake Org ${String(sequence)}`, slug: `fake-org-${String(sequence)}`, ...overrides };
 }
 
 /** Fake input for a membership of `userId` with the role `roleA` of the fake role registry, without scope. */

@@ -1,5 +1,5 @@
 import { expect } from '@jest/globals';
-import { PLATFORM_ROLES } from '@baseball-tournaments/contracts/core';
+import { PLATFORM_ROLES } from '@app/contracts/core';
 import { getModelToken } from '@nestjs/mongoose';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { Model } from 'mongoose';

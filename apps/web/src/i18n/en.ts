@@ -9,8 +9,8 @@ type AppMessages = Omit<Messages, keyof CoreMessages>;
 /** English texts of the app. Typed against the Spanish shape: a missing or extra key fails typecheck. */
 export const en: Messages = mergeMessages<CoreMessages, AppMessages>(coreEn, {
   app: {
-    name: 'Pokbol',
-    tagline: 'Your league, up to date',
+    name: 'My App',
+    tagline: 'Your project, ready to grow',
   },
   nav: {
     home: 'Home',
@@ -20,18 +20,17 @@ export const en: Messages = mergeMessages<CoreMessages, AppMessages>(coreEn, {
   },
   home: {
     title: 'Home',
-    description: 'Soon you will find the schedule, results, standings and stats of the tournament here.',
+    description: 'This is the home page. The public content of your project will show up here.',
   },
   admin: {
     title: 'Administration',
-    description: 'Here you will manage the league, tournaments, teams and games. Coming soon.',
+    description: 'Here you will manage the data of your project. Coming soon.',
     notFound: {
       home: 'Go to administration',
     },
   },
   roles: {
-    board: 'Board member',
-    scorer: 'Scorer',
-    manager: 'Manager',
+    admin: 'Administrator',
+    member: 'Member',
   },
 });

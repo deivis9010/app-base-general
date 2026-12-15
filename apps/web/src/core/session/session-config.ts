@@ -1,4 +1,4 @@
-import { AUTH_PATHS } from '@baseball-tournaments/contracts/core';
+import { AUTH_PATHS } from '@app/contracts/core';
 
 import type { AuthApi } from '../auth/auth-api';
 import { type CrossTabLock, createCrossTabLock } from './cross-tab-lock';

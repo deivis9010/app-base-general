@@ -4,7 +4,7 @@
 # Never add SEED_* or CLI_ALLOW_PRODUCTION here: the one-off commands get them only while they run.
 services:
   - type: web
-    name: baseball-tournaments-api
+    name: app-api # Rename per project (it becomes the onrender.com subdomain).
     runtime: node
     plan: free
     region: virginia # Close to MongoDB Atlas (AWS us-east-1).
@@ -17,7 +17,7 @@ services:
     # the devDependencies the build needs (@nestjs/cli, typescript).
     # `--ignore-scripts`: no dependency install script runs (ADR 0009) and the root `prepare` (husky)
     # is skipped, so the contracts package is built explicitly, as in CI.
-    buildCommand: npm ci --include=dev --ignore-scripts && npm run build:contracts && npm run build -w @baseball-tournaments/api
+    buildCommand: npm ci --include=dev --ignore-scripts && npm run build:contracts && npm run build -w @app/api
     # Plain `node` (not `npm start`) so SIGTERM reaches the app and enableShutdownHooks closes it cleanly.
     startCommand: node apps/api/dist/main.js
     healthCheckPath: /api/health

@@ -60,7 +60,7 @@ contract, run `npm run typecheck`, check that the API (`implements`, `satisfies`
 
 ## Rules
 
-- One behavior per test. Name tests by behavior: `rejects a roster entry after the deadline`.
+- One behavior per test. Name tests by behavior: `rejects a task after the deadline`.
 - Arrange, act, assert, separated by a blank line.
 - Tests are independent: no order dependency, each cleans its data.
 - Test the public behavior, not private details. Do not test the framework.
@@ -70,5 +70,5 @@ contract, run `npm run typecheck`, check that the API (`implements`, `satisfies`
   organization reached through the account's own organization route (`404 <RESOURCE>_NOT_FOUND`).
   `test/e2e/example.e2e-spec.ts` is the model. Every route declares either `@Public()` or exactly one
   access policy; `test/unit/route-access-coverage.spec.ts` fails otherwise.
-- Test data is invented. Never use real names, phones or CURPs; use builders that generate fake ones.
+- Test data is invented. Never use real names, phones or national IDs; use builders that generate fake ones.
 - No `.only` or skipped tests in committed code without a `TODO` with the reason.

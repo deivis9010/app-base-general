@@ -69,7 +69,7 @@ function setUpOpenApi(app: NestExpressApplication): void {
   const document = SwaggerModule.createDocument(
     app,
     // Protected routes take the access token as `Authorization: Bearer <token>` (`@ApiBearerAuth()`).
-    new DocumentBuilder().setTitle('Baseball Tournaments API').setVersion('0.0.0').addBearerAuth().build(),
+    new DocumentBuilder().setTitle('API').setVersion('0.0.0').addBearerAuth().build(),
   );
   SwaggerModule.setup(OPENAPI_PATH, app, document);
 }

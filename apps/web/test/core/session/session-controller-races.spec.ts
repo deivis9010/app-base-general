@@ -1,4 +1,4 @@
-import type { MeResponse } from '@baseball-tournaments/contracts/core';
+import type { MeResponse } from '@app/contracts/core';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '../../../src/core/http/api-error';
@@ -29,7 +29,7 @@ function createControlledTab(open: () => ReturnType<ReturnType<typeof createChan
   const pending: ((token: string | null) => void)[] = [];
   const accounts = new Map<string, MeResponse>([
     [fakeAccessToken(buildMe().id), buildMe()],
-    [fakeAccessToken(OTHER_USER_ID), buildMe({ id: OTHER_USER_ID, email: 'board@example.test' })],
+    [fakeAccessToken(OTHER_USER_ID), buildMe({ id: OTHER_USER_ID, email: 'admin@example.test' })],
   ]);
   const controller = createSessionController({
     authApi: { login: vi.fn(), logout: vi.fn(() => Promise.resolve()), resetPassword: vi.fn() },
@@ -74,13 +74,13 @@ describe('session controller races', () => {
   it('ignores the late boot result when another tab signs in meanwhile, and keeps the new account', async () => {
     const hub = createChannelHub();
     const tab = createControlledTab(hub.open);
-    const newAccount = buildMe({ id: OTHER_USER_ID, email: 'board@example.test' });
+    const newAccount = buildMe({ id: OTHER_USER_ID, email: 'admin@example.test' });
     const other = createFakeSession({ signInAs: newAccount, openChannel: hub.open });
     tab.controller.start();
     other.controller.start();
     await flush();
 
-    await other.controller.signIn({ email: 'board@example.test', password: 'not-a-real-password' });
+    await other.controller.signIn({ email: 'admin@example.test', password: 'not-a-real-password' });
     // The second restore (after the broadcast) finishes first with the new account...
     tab.finishRefresh(fakeAccessToken(buildMe().id));
     tab.finishRefresh(fakeAccessToken(OTHER_USER_ID));

@@ -1,4 +1,4 @@
-import type { ExampleResponse, PaginatedResponse } from '@baseball-tournaments/contracts/core';
+import type { ExampleResponse, PaginatedResponse } from '@app/contracts/core';
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post, Query } from '@nestjs/common';
 import {
   ApiBadRequestResponse,

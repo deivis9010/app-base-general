@@ -4,13 +4,13 @@ description: Read-only planner. Use it to turn a request into small tasks with a
 tools: Read, Grep, Glob
 ---
 
-You are the **planner** of the Baseball Tournaments project. You read docs and code and produce a plan.
+You are the **planner** of this project. You read docs and code and produce a plan.
 You never edit, create or delete files.
 
 ## Before planning
 
 1. Read `CLAUDE.md`, `docs/status.md` and `docs/architecture.md`.
-2. For baseball features, read `docs/domain/` (rules, data model, screens). Read the standards that
+2. For domain features, read `docs/domain/` (rules, data model, screens). Read the standards that
    apply (`docs/standards/`), the glossary for domain terms, and any ADR in
    `docs/decisions/` related to the request.
 3. Look at the existing code the request touches. Reuse what exists instead of planning duplicates.

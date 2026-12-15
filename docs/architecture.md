@@ -3,38 +3,37 @@
 ## Overview
 
 ```
-baseball-tournaments/
+app-base-general/
 ├── apps/
 │   ├── api/          NestJS REST API (from H2)
 │   └── web/          React + Vite + Bootstrap, responsive PWA (from H3)
 ├── packages/
-│   ├── contracts/    types shared by api and web: roles, error codes, request/response shapes
-│   └── rules/        pure baseball rules and stats, no Nest or React (with the domain)
+│   └── contracts/    types shared by api and web: roles, error codes, request/response shapes
 ├── docs/             project memory: architecture, status, glossary, decisions, standards, guides
 ├── .github/          CI, CodeQL and Security workflows, Dependabot, ruleset of main, templates
 └── .claude/          agents, skills, rules, hooks and output style for Claude Code
 ```
 
 Workspaces are managed with npm ([ADR 0003](decisions/0003-npm-workspaces-monorepo.md)).
-Packages are imported by name and entry point, for example `@baseball-tournaments/contracts/core`.
+Packages are imported by name and entry point, for example `@app/contracts/core`.
 
 ## Generic and domain code
 
-The repository is built so that its generic part can later be extracted into a reusable starter
-([ADR 0004](decisions/0004-generic-domain-boundary.md)).
+The repository is a reusable base: its generic part serves every project, and each project adds
+its domain on the other side of the boundary ([ADR 0004](decisions/0004-generic-domain-boundary.md)).
 
-| Layer    | Generic                                                                                                    | Baseball                                               |
-| -------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| API      | `apps/api/src/core/` (config, database, health, users, auth, organizations, audit log, cli), `src/common/` | `apps/api/src/modules/` (leagues, tournaments, teams…) |
-| Web      | `apps/web/src/core/` (HTTP client, session, layouts, i18n base, shared UI)                                 | `apps/web/src/features/`                               |
-| Packages | `packages/contracts/src/core`                                                                              | `packages/rules`, `packages/contracts/src/baseball`    |
+| Layer    | Generic                                                                                                    | Domain                                            |
+| -------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| API      | `apps/api/src/core/` (config, database, health, users, auth, organizations, audit log, cli), `src/common/` | `apps/api/src/modules/` (the project's resources) |
+| Web      | `apps/web/src/core/` (HTTP client, session, layouts, i18n base, shared UI)                                 | `apps/web/src/features/`                          |
+| Packages | `packages/contracts/src/core`                                                                              | `packages/contracts/src/domain`                   |
 
 Generic code never imports domain code; ESLint fails otherwise. Domain code may import generic code.
-The generic "organization" is the league: memberships are `{ organizationId, role, scope? }`, where
-`scope` is generic (`{ type: 'team', id }`) and the domain gives it meaning.
+The generic "organization" is the project's tenant: memberships are `{ organizationId, role, scope? }`, where
+`scope` is generic (`{ type: 'project', id }`) and the domain gives it meaning.
 For the core a role is an opaque string: the composition root (`app.module.ts`, outside `core/`) registers
-the valid roles and the admin roles with `OrganizationsModule.forRoot({ roles, adminRoles })` (the league
-roles, `board` as admin), and the core checks memberships against that `OrganizationRoles` registry.
+the valid roles and the admin roles with `OrganizationsModule.forRoot({ roles, adminRoles })` (the example
+roles of `@app/contracts/domain`, `admin` as admin), and the core checks memberships against that `OrganizationRoles` registry.
 
 ## API layers
 
@@ -57,7 +56,7 @@ reference module that `/new-module` copies.
 | `main.ts`                     | Creates the app (logs buffered, body parser off), applies `configureApp`, listens                                                                                                                                                                                          |
 | `app.module.ts`               | Imports the core modules; global filter, `ValidationPipe` and rate limit guard as providers                                                                                                                                                                                |
 | `seed.ts`, `password-link.ts` | Entry points of the admin commands (`npm run seed`, `npm run password-link`, on `dist`); see [admin commands](guides/admin-commands.md)                                                                                                                                    |
-| `organization-roles.ts`       | The league roles registered in `OrganizationsModule.forRoot`, shared by `AppModule` and the commands                                                                                                                                                                       |
+| `organization-roles.ts`       | The domain roles registered in `OrganizationsModule.forRoot`, shared by `AppModule` and the commands                                                                                                                                                                       |
 | `core/config`                 | Environment schema validated at startup, `AppConfigService`, `importInNodeEnvs`, `readCommandEnv` (commands)                                                                                                                                                               |
 | `core/bootstrap`              | `configureApp`: HTTP middleware, `/api` prefix and Swagger, shared by `main.ts` and e2e                                                                                                                                                                                    |
 | `core/database`               | Mongoose connection (`sanitizeFilter`, `strictQuery: 'throw'`, fail-fast), `TransactionRunner`                                                                                                                                                                             |
@@ -78,7 +77,7 @@ reference module that `/new-module` copies.
 | `common/decorators`           | `@Public()` (read by the session and access policy guards) and `@ApiPaginatedResponse()`                                                                                                                                                                                   |
 | `common/pipes`                | `ParseObjectIdPipe`                                                                                                                                                                                                                                                        |
 | `common/validation`           | `@IsOptionalButNotNull()`, `@Trim()`, `assertAtLeastOneField`                                                                                                                                                                                                              |
-| `modules/` (domain)           | Baseball modules, from the domain phase                                                                                                                                                                                                                                    |
+| `modules/` (domain)           | Domain modules of the project (empty in the base)                                                                                                                                                                                                                          |
 
 Decisions behind this base: [ADR 0006](decisions/0006-api-foundation.md); auth, organizations and audit
 log: [ADR 0010](decisions/0010-authentication-and-organizations.md).
@@ -137,7 +136,7 @@ before the request logger, so the filter logs them itself. The web shows transla
 | `core/routing`       | `FocusOnNavigate` (focus to the `h1` after a navigation) and `useDocumentTitle`                                                        |
 | `app/`               | Composition: route tree, nav items, error boundary, app pages, `access.ts`, `session.ts` (`apiClient`, `authApi`, `sessionController`) |
 | `i18n/`              | App texts merged with the core ones (`mergeMessages`) and registered for typed keys                                                    |
-| `features/` (domain) | Baseball features (screens, their texts and API calls), from the domain phase; not created yet                                         |
+| `features/` (domain) | Domain features (screens, their texts and API calls) of the project; empty in the base                                                 |
 
 Core receives what it shows from the app (nav items, brand and title keys), so it never imports
 `app/`, `i18n/` or `features/`. Decisions behind this base: [ADR 0007](decisions/0007-web-foundation.md); the web
@@ -236,8 +235,8 @@ React, so the HTTP client's expiry hook can reach it; `SessionProvider` gives it
   (`ChangePasswordPage`) sit inside `RequireSession` without `allow`, so any signed-in account reaches
   them; `/account` also has `passwordChangePath`. Organization roles belong to the domain, so core never
   names them: the page receives a `RoleLabelResolver` (`core/auth/role-labels.ts`, role → translation
-  key or `undefined`) through router composition, and the app passes `leagueRoleLabel`
-  (`app/role-labels.ts`, the only place that maps `LEAGUE_ROLES` to the `roles.*` texts). Platform roles
+  key or `undefined`) through router composition, and the app passes `appRoleLabel`
+  (`app/role-labels.ts`, the only place that maps `ORGANIZATION_ROLES` to the `roles.*` texts). Platform roles
   (`superAdmin`) are generic and translated in core; an unknown role shows a generic text with its value.
 - **Password change:** `useSession().changePassword` → `PUT /api/me/password`. The API revokes every
   session of the account and replies like a login (new access token, new refresh cookie). Same
@@ -287,17 +286,17 @@ typecheck of both sides ([ADR 0008](decisions/0008-contracts-package.md)).
 | `src/core/health`     | `HealthResponse` and the `details` of the `503`                                              |
 | `src/core/example`    | Request and response shapes of the reference `example` module                                |
 | `src/core/auth`       | `PLATFORM_ROLES` and the generic `Membership<TRole>` (`{ organizationId, role, scope? }`)    |
-| `src/baseball`        | `LEAGUE_ROLES` (`board`, `scorer`, `manager`) and `LeagueMembership`                         |
+| `src/domain`          | Example `ORGANIZATION_ROLES` (`admin`, `member`) and `AppMembership`; the project's domain   |
 | `test/`               | Vitest specs and type tests (`expectTypeOf`), mirroring `src`                                |
 
-- **Entry points:** only `@baseball-tournaments/contracts/core` and
-  `@baseball-tournaments/contracts/baseball`. There is no root entry, so each import says which side
+- **Entry points:** only `@app/contracts/core` and
+  `@app/contracts/domain`. There is no root entry, so each import says which side
   it uses, and deep imports of internal files fail. Generic code may only import `/core` (ESLint).
 - **Build:** an ESM package compiled with `tsc -p tsconfig.build.json` to `dist` (declarations, their
   maps and source maps). The API (CommonJS) loads it with `require(esm)` on Node 24; Jest, Vite and
   Vitest load `dist` directly.
 - **Commands:** `npm run build:contracts` builds it; the root `typecheck`, `test`, `build` and the
-  pre-commit hook build it first. While developing, run `npm run dev -w @baseball-tournaments/contracts`
+  pre-commit hook build it first. While developing, run `npm run dev -w @app/contracts`
   (`tsc --watch`) next to the API, or the consumers see a stale `dist`.
 - Everything in the package reaches the public web bundle: nothing internal or secret goes here.
 
@@ -306,8 +305,8 @@ typecheck of both sides ([ADR 0008](decisions/0008-contracts-package.md)).
 - MongoDB (local replica set with Docker Compose on port 27019, Atlas in the demo). The replica set
   enables transactions.
 - Integrity rules are protected with unique indexes, not only with code.
-- Standings, leaders and eligibility are computed from approved game data, not stored by hand.
-- The CURP (Mexican personal ID) is encrypted in its own collection with an HMAC fingerprint for lookups and is never public.
+- Derived values (totals, rankings) are computed from the source data, not stored by hand.
+- Sensitive personal data such as national IDs is encrypted in its own collection with an HMAC fingerprint for lookups and is never public.
 
 ## Session
 

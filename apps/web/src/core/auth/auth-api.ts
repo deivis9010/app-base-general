@@ -3,7 +3,7 @@ import {
   AUTH_PATHS,
   type LoginRequest,
   type PasswordResetRequest,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 
 import { ApiError } from '../http/api-error';
 import { WEB_ERROR_CODES } from '../http/error-codes';

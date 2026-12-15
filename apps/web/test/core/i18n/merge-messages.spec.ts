@@ -5,16 +5,16 @@ import { mergeMessages } from '../../../src/core/i18n/merge-messages';
 describe('mergeMessages', () => {
   it('keeps the core groups and adds the app groups', () => {
     const core = { language: { label: 'Idioma' } };
-    const app = { app: { name: 'Pokbol' } };
+    const app = { app: { name: 'My App' } };
 
     const merged = mergeMessages(core, app);
 
-    expect(merged).toEqual({ language: { label: 'Idioma' }, app: { name: 'Pokbol' } });
+    expect(merged).toEqual({ language: { label: 'Idioma' }, app: { name: 'My App' } });
   });
 
   it('does not change the core messages', () => {
     const core = { language: { label: 'Idioma' } };
-    const app = { app: { name: 'Pokbol' } };
+    const app = { app: { name: 'My App' } };
 
     mergeMessages(core, app);
 

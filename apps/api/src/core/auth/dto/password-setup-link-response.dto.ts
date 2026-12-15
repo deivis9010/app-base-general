@@ -1,4 +1,4 @@
-import type { PasswordSetupLinkResponse } from '@baseball-tournaments/contracts/core';
+import type { PasswordSetupLinkResponse } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 import type { IssuedPasswordSetupLink } from '../password-setup.types';
 

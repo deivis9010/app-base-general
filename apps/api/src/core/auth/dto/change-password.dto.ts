@@ -1,8 +1,4 @@
-import {
-  type ChangePasswordRequest,
-  PASSWORD_MAX_LENGTH,
-  PASSWORD_MIN_LENGTH,
-} from '@baseball-tournaments/contracts/core';
+import { type ChangePasswordRequest, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@app/contracts/core';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, Length, MaxLength, MinLength } from 'class-validator';
 import type { ChangePasswordInput } from '../auth.types';

@@ -1,5 +1,5 @@
 import type { IncomingHttpHeaders } from 'node:http';
-import { CSRF_HEADER_NAME, CSRF_HEADER_VALUE, ERROR_CODES } from '@baseball-tournaments/contracts/core';
+import { CSRF_HEADER_NAME, CSRF_HEADER_VALUE, ERROR_CODES } from '@app/contracts/core';
 import { type CanActivate, type ExecutionContext, HttpStatus, Injectable } from '@nestjs/common';
 import { AppError } from '../../common/errors/app-error';
 import { AppConfigService } from '../config/app-config.service';

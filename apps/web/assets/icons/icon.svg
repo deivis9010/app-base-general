@@ -1,19 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Pokbol provisional icon: shield, two crossed bats and a ball (navy / green / gold). Own artwork. -->
-  <defs>
-    <path id="shield" d="M256 36 L440 92 V248 C440 360 362 440 256 478 C150 440 72 360 72 248 V92 Z" />
-    <clipPath id="shield-clip"><use href="#shield" /></clipPath>
-    <path id="bat" d="M-19 -150 C-19 -170 19 -170 19 -150 L8 105 L8 124 L16 132 L16 146 L-16 146 L-16 132 L-8 124 L-8 105 Z" />
-  </defs>
-  <use href="#shield" fill="#12284c" />
-  <rect x="0" y="330" width="512" height="182" fill="#1e7b45" clip-path="url(#shield-clip)" />
-  <g fill="#f2b705" stroke="#12284c" stroke-width="6" stroke-linejoin="round">
-    <use href="#bat" transform="translate(256 262) rotate(-38)" />
-    <use href="#bat" transform="translate(256 262) rotate(38)" />
+  <!-- Neutral provisional icon: three stacked layers on a rounded square (navy / green / gold). Own artwork. -->
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="#12284c" stroke="#f2b705" stroke-width="16" />
+  <g stroke="#12284c" stroke-width="12" stroke-linejoin="round">
+    <polygon points="256,260 400,332 256,404 112,332" fill="#ffffff" />
+    <polygon points="256,184 400,256 256,328 112,256" fill="#1e7b45" />
+    <polygon points="256,108 400,180 256,252 112,180" fill="#f2b705" />
   </g>
-  <g transform="translate(256 150)">
-    <circle r="46" fill="#ffffff" stroke="#12284c" stroke-width="5" />
-    <path d="M-28 -36 C-12 -14 -12 14 -28 36 M28 -36 C12 -14 12 14 28 36" fill="none" stroke="#1e7b45" stroke-width="5" stroke-linecap="round" />
-  </g>
-  <use href="#shield" fill="none" stroke="#f2b705" stroke-width="18" stroke-linejoin="round" />
 </svg>

@@ -53,7 +53,7 @@ describe('AdminLayout', () => {
 
     const banner = screen.getByRole('banner');
 
-    expect(within(banner).getByRole('link', { name: 'Pokbol' })).toHaveAttribute('href', '/second');
+    expect(within(banner).getByRole('link', { name: 'My App' })).toHaveAttribute('href', '/second');
   });
 
   it('shows no sign out button without a session', async () => {

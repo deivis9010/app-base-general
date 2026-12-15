@@ -5,14 +5,14 @@ import { DuplicateKeyError, toDuplicateKeyError } from '../../../../src/common/d
 describe('toDuplicateKeyError', () => {
   it('turns a duplicate key error into a DuplicateKeyError with the index fields', () => {
     const cause = Object.assign(new mongo.MongoServerError({ code: 11000, errmsg: 'E11000 (fake)' }), {
-      keyPattern: { tournamentId: 1, name: 1 },
-      keyValue: { tournamentId: 'fake', name: 'fake-duplicated-value' },
+      keyPattern: { projectId: 1, name: 1 },
+      keyValue: { projectId: 'fake', name: 'fake-duplicated-value' },
     });
 
     const error = toDuplicateKeyError(cause);
 
     expect(error).toBeInstanceOf(DuplicateKeyError);
-    expect(error).toMatchObject({ fields: ['tournamentId', 'name'] });
+    expect(error).toMatchObject({ fields: ['projectId', 'name'] });
     expect(error).toHaveProperty('message', 'Duplicate key');
   });
 

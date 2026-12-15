@@ -1,4 +1,4 @@
-import { type MeResponse, PLATFORM_ROLES } from '@baseball-tournaments/contracts/core';
+import { type MeResponse, PLATFORM_ROLES } from '@app/contracts/core';
 
 /**
  * Who may open the administration area: a super admin or an account with at least one role in an

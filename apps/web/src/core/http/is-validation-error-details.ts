@@ -1,9 +1,4 @@
-import {
-  MAX_FIELD_ERRORS,
-  type ErrorDetails,
-  type FieldError,
-  type ValidationErrorDetails,
-} from '@baseball-tournaments/contracts/core';
+import { MAX_FIELD_ERRORS, type ErrorDetails, type FieldError, type ValidationErrorDetails } from '@app/contracts/core';
 
 function isStringArray(value: unknown): value is readonly string[] {
   return Array.isArray(value) && value.every((item: unknown) => typeof item === 'string');

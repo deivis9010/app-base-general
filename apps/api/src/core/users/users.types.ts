@@ -2,7 +2,7 @@
  * Plain types shared by the layers of the `users` module. They live apart from the repository so the
  * service (and later the auth module) depends on these shapes, not on the class that queries Mongo.
  */
-import type { PlatformRole, UserStatus } from '@baseball-tournaments/contracts/core';
+import type { PlatformRole, UserStatus } from '@app/contracts/core';
 
 /**
  * An account as the rest of the app sees it: a plain object, `id` as a string, no Mongoose types and

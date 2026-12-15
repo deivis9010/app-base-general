@@ -7,7 +7,7 @@ import { createSessionController } from '../../../src/core/session/session-contr
 import { buildMe, fakeAccessToken } from '../../builders/me-response';
 import { createChannelHub, createFakeSession } from '../../helpers/fake-session';
 
-const CREDENTIALS = { email: 'scorer@example.test', password: 'not-a-real-password' };
+const CREDENTIALS = { email: 'member@example.test', password: 'not-a-real-password' };
 const OTHER_USER_ID = '665f1c2a9b1e8a00aaaaaaaa';
 
 /** Lets pending promise callbacks run. */
@@ -352,7 +352,7 @@ describe('createSessionController', () => {
     it('makes the other tabs drop their token and restore the account that signed in', async () => {
       const hub = createChannelHub();
       const previous = buildMe();
-      const next = buildMe({ id: OTHER_USER_ID, email: 'board@example.test' });
+      const next = buildMe({ id: OTHER_USER_ID, email: 'admin@example.test' });
       // The refresh cookie is shared: once the first tab signs in, a refresh returns the new account.
       let cookieAccount = previous;
       const first = createFakeSession({ signInAs: next, openChannel: hub.open });
@@ -401,7 +401,7 @@ describe('createSessionController', () => {
     it('leaves the authenticated state while loading another account that signed in elsewhere', async () => {
       const hub = createChannelHub();
       const previous = buildMe();
-      const next = buildMe({ id: OTHER_USER_ID, email: 'board@example.test' });
+      const next = buildMe({ id: OTHER_USER_ID, email: 'admin@example.test' });
       let cookieAccount = previous;
       const first = createFakeSession({ signInAs: next, openChannel: hub.open });
       const secondStore = createAccessTokenStore();

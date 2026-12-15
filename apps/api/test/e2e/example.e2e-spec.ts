@@ -1,4 +1,4 @@
-import { type ExampleResponse, ORGANIZATION_STATUSES, PLATFORM_ROLES } from '@baseball-tournaments/contracts/core';
+import { type ExampleResponse, ORGANIZATION_STATUSES, PLATFORM_ROLES } from '@app/contracts/core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from '@jest/globals';
 import { getConnectionToken, getModelToken } from '@nestjs/mongoose';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -149,7 +149,7 @@ describe('Examples (e2e)', () => {
       ),
     );
 
-    // Roles come from the registry, so the test does not depend on the league's role names.
+    // Roles come from the registry, so the test does not depend on the domain's role names.
     const roles = app.get(OrganizationRoles);
     const admin = roles.allAdminRoles()[0];
     const member = roles.allRoles().find((role) => !roles.isAdminRole(role));

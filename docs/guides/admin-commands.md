@@ -42,8 +42,8 @@ What it does, idempotently (running it again creates nothing new and changes not
 Locally (with the Docker MongoDB and `apps/api/.env` holding the two variables):
 
 ```bash
-npm run build -w @baseball-tournaments/api
-npm run seed -w @baseball-tournaments/api
+npm run build -w @app/api
+npm run seed -w @app/api
 ```
 
 In production, run it from your machine against the production database, as in
@@ -57,7 +57,7 @@ the double-key guard, and Render's free plan has no shell or one-off jobs anyway
 read -rs SEED_ADMIN_PASSWORD && export SEED_ADMIN_PASSWORD   # type it; nothing is shown
 export SEED_ADMIN_EMAIL=admin@example.com CLI_ALLOW_PRODUCTION=true
 # plus MONGODB_URI, NODE_ENV=production, CORS_ORIGINS and a throwaway JWT_ACCESS_SECRET
-npm run seed -w @baseball-tournaments/api -- --allow-production
+npm run seed -w @app/api -- --allow-production
 unset SEED_ADMIN_PASSWORD SEED_ADMIN_EMAIL CLI_ALLOW_PRODUCTION
 ```
 
@@ -78,7 +78,7 @@ Pass the token to its owner through a private channel; whoever has it can set th
 unknown email and an inactive account get the same message and exit `1`, and no link is made.
 
 ```bash
-npm run password-link -w @baseball-tournaments/api -- --email admin@example.com
+npm run password-link -w @app/api -- --email admin@example.com
 # production: also CLI_ALLOW_PRODUCTION=true and --allow-production
 ```
 
@@ -114,26 +114,26 @@ of a user with rights to create and drop indexes, **with the database name as pa
 driver uses the database `test` and every model fails with `not authorized`); `<...>` are placeholders:
 
 ```bash
-npm ci --ignore-scripts && npm run build:contracts && npm run build -w @baseball-tournaments/api
+npm ci --ignore-scripts && npm run build:contracts && npm run build -w @app/api
 read -rs MONGODB_URI && export MONGODB_URI   # paste the Atlas URI; nothing is shown
 export NODE_ENV=production CLI_ALLOW_PRODUCTION=true
 export JWT_ACCESS_SECRET=<any 32+ characters> CORS_ORIGINS=<https://app.example.com>
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production           # diff
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production --apply   # sync
+npm run sync-indexes -w @app/api -- --allow-production           # diff
+npm run sync-indexes -w @app/api -- --allow-production --apply   # sync
 unset MONGODB_URI NODE_ENV CLI_ALLOW_PRODUCTION JWT_ACCESS_SECRET CORS_ORIGINS
 ```
 
 ```powershell
-npm ci --ignore-scripts; npm run build:contracts; npm run build -w @baseball-tournaments/api
+npm ci --ignore-scripts; npm run build:contracts; npm run build -w @app/api
 $env:MONGODB_URI = Read-Host -MaskInput 'Atlas URI'   # PowerShell 7.1+; nothing is shown
 $env:NODE_ENV = 'production'; $env:CLI_ALLOW_PRODUCTION = 'true'
 $env:JWT_ACCESS_SECRET = '<any 32+ characters>'; $env:CORS_ORIGINS = '<https://app.example.com>'
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production           # diff
-npm run sync-indexes -w @baseball-tournaments/api -- --allow-production --apply   # sync
+npm run sync-indexes -w @app/api -- --allow-production           # diff
+npm run sync-indexes -w @app/api -- --allow-production --apply   # sync
 Remove-Item Env:MONGODB_URI, Env:NODE_ENV, Env:CLI_ALLOW_PRODUCTION, Env:JWT_ACCESS_SECRET, Env:CORS_ORIGINS
 ```
 
 The command validates the whole API environment, as the other commands do, so the other required
 variables must be set too; their values do not matter to the index sync (the secret is never used to
 sign anything here). Locally, against the Docker MongoDB, no key is needed:
-`npm run sync-indexes -w @baseball-tournaments/api`.
+`npm run sync-indexes -w @app/api`.

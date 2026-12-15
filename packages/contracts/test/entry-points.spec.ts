@@ -8,10 +8,10 @@ describe('package entry points', () => {
     expectTypeOf(core).toBeObject();
   });
 
-  it('loads the baseball entry point', async () => {
-    const baseball = await import('../src/baseball/index.js');
+  it('loads the domain entry point', async () => {
+    const domain = await import('../src/domain/index.js');
 
-    expect(baseball).toBeTypeOf('object');
-    expectTypeOf(baseball).toBeObject();
+    expect(domain).toBeTypeOf('object');
+    expectTypeOf(domain).toBeObject();
   });
 });

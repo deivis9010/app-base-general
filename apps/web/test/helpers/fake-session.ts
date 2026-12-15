@@ -4,7 +4,7 @@ import type {
   LoginRequest,
   MeResponse,
   PasswordResetRequest,
-} from '@baseball-tournaments/contracts/core';
+} from '@app/contracts/core';
 import { vi } from 'vitest';
 
 import { type AccessTokenStore, createAccessTokenStore } from '../../src/core/session/access-token-store';
